@@ -3,12 +3,36 @@ import { createClient } from "@/lib/supabase/server";
 import { getZiinaPaymentIntent } from "@/lib/ziina";
 import { isUuid } from "@/lib/form-security";
 
+// On specialminds.ae, Ziina's webhook marked a registration paid. That webhook
+// also handles every other UAE payment type and Ziina allows only one webhook
+// URL, so it stays there. The Academy records IBT payments itself instead: the
+// thank-you page asks Ziina for the real status, and a completed payment is
+// written through complete_ibt_registration_payment — the same function the
+// webhook called, guarded by the same kind of shared secret (app_secrets key
+// 'ziina_webhook_secret' in the Academy database, IBT_PAYMENT_SECRET here).
+// Staff can run the same check over every pending registration
+// (reconcilePendingIbtPayments) for anyone who paid but never came back.
+
+async function recordStatus(paymentIntentId: string, status: string) {
+  const secret = process.env.IBT_PAYMENT_SECRET;
+  if (!secret || status !== "completed") return;
+  try {
+    await (await createClient()).rpc("complete_ibt_registration_payment", {
+      p_payment_intent_id: paymentIntentId,
+      p_status: status,
+      p_secret: secret,
+    });
+  } catch {
+    // Already recorded, or the row is missing: the page still shows Ziina's
+    // answer, and the staff reconcile picks up anything left behind.
+  }
+}
+
 /**
  * Ziina's status for an IBT registration, or null if there's nothing to check.
  *
- * The same lookup as the specialminds.ae success pages
- * (app/ibt-training/*\/success): never trust the redirect alone, confirm the
- * payment server-side before showing a confirmation or firing a conversion.
+ * Never trust the redirect alone: the payment is confirmed server-side before a
+ * confirmation shows or a conversion fires, and a completed one is recorded.
  */
 export async function getIbtPaymentStatus(registrationId: string | undefined) {
   // Anything that isn't a registration id never reaches the database.
@@ -19,8 +43,39 @@ export async function getIbtPaymentStatus(registrationId: string | undefined) {
     });
     if (!paymentIntentId) return null;
     const paymentIntent = await getZiinaPaymentIntent(paymentIntentId);
+    await recordStatus(paymentIntentId, paymentIntent.status);
     return paymentIntent.status;
   } catch {
     return null;
   }
+}
+
+/**
+ * Checks every registration still marked Pending that has a Ziina payment
+ * intent, and records the ones Ziina says are complete. For staff: catches a
+ * student who paid and closed the tab before reaching the thank-you page.
+ */
+export async function reconcilePendingIbtPayments(): Promise<{ checked: number; completed: number; failed: number }> {
+  const db = await createClient();
+  const { data: pending } = await db
+    .from("ibt_registrations")
+    .select("ziina_payment_intent_id")
+    .eq("status", "Pending")
+    .not("ziina_payment_intent_id", "is", null)
+    .limit(200);
+  let completed = 0;
+  let failed = 0;
+  for (const row of pending ?? []) {
+    const id = row.ziina_payment_intent_id!;
+    try {
+      const intent = await getZiinaPaymentIntent(id);
+      if (intent.status === "completed") {
+        await recordStatus(id, intent.status);
+        completed++;
+      }
+    } catch {
+      failed++;
+    }
+  }
+  return { checked: pending?.length ?? 0, completed, failed };
 }

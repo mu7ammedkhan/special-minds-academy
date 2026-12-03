@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { PointerFx } from "@/components/PointerFx";
+import { ChromeGate } from "@/components/ChromeGate";
 import { GoogleAdsTag } from "@/components/GoogleAdsTag";
 import { AcademyHeader } from "@/components/academy/AcademyHeader";
 import { AcademyFooter } from "@/components/academy/AcademyFooter";
@@ -93,13 +94,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <JsonLd data={orgSchema} />
         <JsonLd data={siteSchema} />
-        <AcademyHeader />
+        <ChromeGate>
+          <AcademyHeader />
+        </ChromeGate>
         <main id="main">{children}</main>
-        <AcademyFooter />
-        <AcademyWhatsAppFloat />
-        <SmoothScroll />
-        <ScrollReveal />
-        <PointerFx />
+        <ChromeGate>
+          <AcademyFooter />
+          <AcademyWhatsAppFloat />
+          <SmoothScroll />
+          <ScrollReveal />
+          <PointerFx />
+        </ChromeGate>
         {/* Loaded via @next/third-parties, which defers gtag.js so it never
             blocks initial render. Only active once NEXT_PUBLIC_GA_ID is set. */}
         {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}

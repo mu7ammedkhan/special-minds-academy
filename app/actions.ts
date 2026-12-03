@@ -1,6 +1,6 @@
 "use server";
 import { randomUUID } from "crypto";
-import { createClient } from "@/lib/supabase/server";
+import { uaeLeadsClient } from "@/lib/supabase/uae-leads";
 import { registerForCohort1 } from "@/app/ibt-training/cohort-1/actions";
 import { reserveSeat } from "@/app/ibt-training/pathway/actions";
 import { ENQUIRY_COURSES } from "@/lib/academy";
@@ -73,8 +73,8 @@ export async function sendAcademyEnquiry(_prev: EnquiryState, formData: FormData
   if (await overLimit("enquiry", 5, 10 * 60_000)) return { error: TOO_MANY };
 
   // Minted here rather than read back: anon may INSERT into leads but not
-  // SELECT it (the leads table in the UAE database).
-  const { error } = await (await createClient()).from("leads").insert({ id: randomUUID(), ...lead });
+  // SELECT it. Leads stay in the UAE database, where staff work them.
+  const { error } = await uaeLeadsClient().from("leads").insert({ id: randomUUID(), ...lead });
   if (error) return { error: "Something went wrong — please WhatsApp us instead." };
   return { ok: true };
 }

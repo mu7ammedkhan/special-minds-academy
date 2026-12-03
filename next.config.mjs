@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 
-// Paths that belong to specialminds.ae: accounts, the student portal and its
-// videos (Cloudflare Stream only plays lessons there, and a session is per
-// domain), the staff tools, the partner statement and the clinical app.
-// Anyone who lands on one here is sent across, path and query intact.
+// Paths that belong to specialminds.ae: the clinical app and family intake.
+// Anyone who lands on one here is sent across, path and query intact. (Login,
+// the IBT portal, the IBT staff workspace and the instructor dashboard moved
+// here from specialminds.ae in December 2026.)
 const MAIN_SITE = "https://specialminds.ae";
-const MAIN_SITE_SECTIONS = "login|register|auth|portal|staff|partner|clinical|intake";
+const MAIN_SITE_SECTIONS = "clinical|intake";
 
 // Vercel only ever serves previews of this site (it goes live on Hostinger),
 // so every Vercel build carries noindex.
