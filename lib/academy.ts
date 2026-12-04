@@ -14,7 +14,7 @@ import type { FaqItem } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { IBT_COHORT_1, IBT_TRAINER_NOTE } from "@/lib/ibt";
 import { DEPOSIT_AED, BALANCE_AED, BALANCE_DUE_LABEL } from "@/lib/ibt-pathway";
-import { ACADEMY_URL, MAIN_SITE_URL } from "@/lib/urls";
+import { ACADEMY_URL } from "@/lib/urls";
 
 const aed = (n: number) => `AED ${n.toLocaleString("en-US")}`;
 
@@ -26,10 +26,11 @@ export const ACADEMY = {
     "IBT coursework, ABAT and IBA training and an LSA certificate course from Special Minds — taught by practising behaviour analysts, online, across the UAE.",
 } as const;
 
-/** Signed-in students land in their course; anyone else is asked to sign in first. */
-export const STUDENT_LOGIN_URL = `${MAIN_SITE_URL}/portal/training`;
-export const REGISTER_URL = `${MAIN_SITE_URL}/register`;
-export const SIGN_IN_URL = `${MAIN_SITE_URL}/login`;
+/** Signed-in students land in their course; anyone else is asked to sign in first.
+ *  The IBT portal moved here from specialminds.ae in December 2026. */
+export const STUDENT_LOGIN_URL = `${ACADEMY_URL}/portal/training`;
+export const REGISTER_URL = `${ACADEMY_URL}/register`;
+export const SIGN_IN_URL = `${ACADEMY_URL}/login`;
 
 export const ACADEMY_WHATSAPP = `${SITE.contact.whatsapp}?text=${encodeURIComponent(
   "Hi! I'd like to know more about Special Minds Academy courses.",

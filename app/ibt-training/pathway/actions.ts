@@ -1,9 +1,10 @@
 "use server";
 import { randomUUID } from "crypto";
 import { redirect } from "next/navigation";
-import { TOO_MANY, isBot, isZiinaCheckout, overLimit, readContact, returnOrigin } from "@/lib/form-security";
+import { TOO_MANY, isBot, overLimit, readContact, returnOrigin } from "@/lib/form-security";
 import { createClient } from "@/lib/supabase/server";
-import { createZiinaPaymentIntent } from "@/lib/ziina";
+import { startIbtCheckout } from "@/lib/ibt-checkout.server";
+import { stripeEnabled } from "@/lib/stripe";
 import { syncIbtRegistrationInBackground } from "@/lib/bigin";
 import { IBT_COHORT_1 } from "@/lib/ibt";
 import { DEPOSIT_AED, BALANCE_AED } from "@/lib/ibt-pathway";
@@ -27,7 +28,7 @@ export async function reserveSeat(_prev: RegisterState, formData: FormData): Pro
   if (formData.get("terms_accepted") !== "on") {
     return { error: "Please confirm you've read and accept the deposit terms." };
   }
-  // Each attempt writes a row and creates a Ziina payment intent, so cap it.
+  // Each attempt writes a row and opens a payment session, so cap it.
   if (await overLimit("ibt-checkout", 5, 10 * 60_000)) return { error: TOO_MANY };
 
   // Generated up front (rather than read back after insert) because anon
@@ -53,32 +54,19 @@ export async function reserveSeat(_prev: RegisterState, formData: FormData): Pro
     created_at: new Date().toISOString(),
     ziina_payment_intent_id: null,
     ziina_status: null,
+    payment_provider: stripeEnabled() ? "stripe" : "ziina",
+    stripe_session_id: null,
+    stripe_payment_intent_id: null,
   });
 
-  const origin = await returnOrigin();
-  let paymentIntent;
-  try {
-    paymentIntent = await createZiinaPaymentIntent({
-      amountAed: DEPOSIT_AED,
-      message: "Special Minds — IBT Training seat reservation deposit",
-      successUrl: `${origin}/ibt-training/pathway/success?rid=${registrationId}`,
-      cancelUrl: `${origin}/ibt-training/pathway?cancelled=1`,
-      failureUrl: `${origin}/ibt-training/pathway?failed=1`,
-      operationId: registrationId,
-    });
-  } catch {
-    return { error: "Couldn't reach the payment provider — please try again shortly." };
-  }
-
-  await supabase.rpc("attach_ibt_registration_intent", {
-    p_registration_id: registrationId,
-    p_payment_intent_id: paymentIntent.id,
-    p_status: paymentIntent.status,
+  const checkout = await startIbtCheckout({
+    registrationId,
+    plan: "deposit",
+    amountAed: DEPOSIT_AED,
+    productName: "Special Minds Academy — IBT Training seat deposit",
+    email: registration.email,
+    origin: await returnOrigin(),
   });
-
-  // Only ever send the student to Ziina's own checkout.
-  if (!isZiinaCheckout(paymentIntent.redirect_url)) {
-    return { error: "Couldn't reach the payment provider — please try again shortly." };
-  }
-  redirect(paymentIntent.redirect_url);
+  if ("error" in checkout) return { error: checkout.error };
+  redirect(checkout.url);
 }

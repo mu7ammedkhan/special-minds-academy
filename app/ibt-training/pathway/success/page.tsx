@@ -9,9 +9,10 @@ export const metadata = { title: "Seat reserved", robots: { index: false } };
 // "ibtDeposit" is the IBT campaigns' bidding target, so it must not change.
 // A deposit doesn't open the course (the auto-enrol trigger only fires on a
 // paid-in-full registration), so this page mustn't say it does.
-export default async function AcademyDepositSuccess({ searchParams }: { searchParams: Promise<{ rid?: string }> }) {
-  const { rid } = await searchParams;
-  const confirmed = (await getIbtPaymentStatus(rid)) === "completed";
+export default async function AcademyDepositSuccess({ searchParams }: { searchParams: Promise<{ rid?: string; session_id?: string }> }) {
+  const { rid, session_id } = await searchParams;
+  // session_id is present when Stripe took the payment, absent for Ziina.
+  const confirmed = (await getIbtPaymentStatus(rid, session_id)) === "completed";
   return (
     <>
       {confirmed && (
