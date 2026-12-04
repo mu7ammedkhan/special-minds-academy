@@ -39,7 +39,7 @@ function refresh() {
 
 // The Academy has no Ziina webhook of its own (see lib/ibt-payment.server.ts),
 // so a student who paid but closed the tab before the thank-you page stays
-// Pending until this asks Ziina directly.
+// Pending until this asks Stripe or Ziina directly.
 export async function checkPendingPayments(_prev: ActionState, _formData: FormData): Promise<ActionState> {
   if (!(await requireStaff())) return { error: "Not authorised." };
   if (!process.env.IBT_PAYMENT_SECRET) return { error: "IBT_PAYMENT_SECRET isn't set on the server, so payments can't be recorded." };

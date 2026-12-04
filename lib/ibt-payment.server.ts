@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { getZiinaPaymentIntent } from "@/lib/ziina";
+import { getStripeCheckout, isStripeSessionId } from "@/lib/stripe";
 import { isUuid } from "@/lib/form-security";
 
 // On specialminds.ae, Ziina's webhook marked a registration paid. That webhook
@@ -10,8 +11,40 @@ import { isUuid } from "@/lib/form-security";
 // written through complete_ibt_registration_payment — the same function the
 // webhook called, guarded by the same kind of shared secret (app_secrets key
 // 'ziina_webhook_secret' in the Academy database, IBT_PAYMENT_SECRET here).
+// Stripe payments are recorded the same way (complete_ibt_registration_stripe),
+// from the thank-you page and from Stripe's webhook (app/api/stripe/webhook).
 // Staff can run the same check over every pending registration
 // (reconcilePendingIbtPayments) for anyone who paid but never came back.
+
+async function recordStripePaid(sessionId: string, paymentIntentId: string | null) {
+  const secret = process.env.IBT_PAYMENT_SECRET;
+  if (!secret) return;
+  try {
+    await (await createClient()).rpc("complete_ibt_registration_stripe", {
+      p_session_id: sessionId,
+      p_payment_intent_id: paymentIntentId ?? "",
+      p_secret: secret,
+    });
+  } catch {
+    // Already recorded or not linked yet: the webhook and staff reconcile cover it.
+  }
+}
+
+/**
+ * Stripe's answer for a Checkout Session, in Ziina's vocabulary so the pages
+ * stay provider-agnostic: "completed" only when the session is paid AND belongs
+ * to this registration (client_reference_id), so a session id can't be swapped
+ * in from someone else's payment.
+ */
+async function stripeStatus(registrationId: string, sessionId: string): Promise<string | null> {
+  const s = await getStripeCheckout(sessionId);
+  if (s.client_reference_id !== registrationId) return null;
+  if (s.payment_status === "paid") {
+    await recordStripePaid(s.id, s.payment_intent);
+    return "completed";
+  }
+  return s.status === "expired" ? "canceled" : "pending";
+}
 
 async function recordStatus(paymentIntentId: string, status: string) {
   const secret = process.env.IBT_PAYMENT_SECRET;
@@ -34,10 +67,13 @@ async function recordStatus(paymentIntentId: string, status: string) {
  * Never trust the redirect alone: the payment is confirmed server-side before a
  * confirmation shows or a conversion fires, and a completed one is recorded.
  */
-export async function getIbtPaymentStatus(registrationId: string | undefined) {
+export async function getIbtPaymentStatus(registrationId: string | undefined, stripeSessionId?: string) {
   // Anything that isn't a registration id never reaches the database.
   if (!isUuid(registrationId)) return null;
   try {
+    if (stripeSessionId !== undefined) {
+      return isStripeSessionId(stripeSessionId) ? await stripeStatus(registrationId, stripeSessionId) : null;
+    }
     const { data: paymentIntentId } = await (await createClient()).rpc("get_ibt_payment_intent_id", {
       p_registration_id: registrationId,
     });
@@ -59,19 +95,22 @@ export async function reconcilePendingIbtPayments(): Promise<{ checked: number; 
   const db = await createClient();
   const { data: pending } = await db
     .from("ibt_registrations")
-    .select("ziina_payment_intent_id")
+    .select("id, ziina_payment_intent_id, stripe_session_id")
     .eq("status", "Pending")
-    .not("ziina_payment_intent_id", "is", null)
+    .or("ziina_payment_intent_id.not.is.null,stripe_session_id.not.is.null")
     .limit(200);
   let completed = 0;
   let failed = 0;
   for (const row of pending ?? []) {
-    const id = row.ziina_payment_intent_id!;
     try {
-      const intent = await getZiinaPaymentIntent(id);
-      if (intent.status === "completed") {
-        await recordStatus(id, intent.status);
-        completed++;
+      if (row.stripe_session_id) {
+        if ((await stripeStatus(row.id, row.stripe_session_id)) === "completed") completed++;
+      } else if (row.ziina_payment_intent_id) {
+        const intent = await getZiinaPaymentIntent(row.ziina_payment_intent_id);
+        if (intent.status === "completed") {
+          await recordStatus(row.ziina_payment_intent_id, intent.status);
+          completed++;
+        }
       }
     } catch {
       failed++;

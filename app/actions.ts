@@ -74,7 +74,13 @@ export async function sendAcademyEnquiry(_prev: EnquiryState, formData: FormData
 
   // Minted here rather than read back: anon may INSERT into leads but not
   // SELECT it. Leads stay in the UAE database, where staff work them.
-  const { error } = await uaeLeadsClient().from("leads").insert({ id: randomUUID(), ...lead });
-  if (error) return { error: "Something went wrong — please WhatsApp us instead." };
+  // A missing UAE connection (env vars not set) must show the friendly error,
+  // not crash the page.
+  try {
+    const { error } = await uaeLeadsClient().from("leads").insert({ id: randomUUID(), ...lead });
+    if (error) return { error: "Something went wrong — please WhatsApp us instead." };
+  } catch {
+    return { error: "Something went wrong — please WhatsApp us instead." };
+  }
   return { ok: true };
 }

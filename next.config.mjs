@@ -76,11 +76,11 @@ const nextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
       // The parts of a Content-Security-Policy that can't break Google Analytics
       // or Ads: no framing by other sites, no <base> or plugin tricks, and forms
-      // may only post here (a no-JavaScript checkout is redirected on to Ziina).
+      // may only post here (a no-JavaScript checkout is redirected on to Stripe or Ziina).
       // Scripts aren't restricted, because gtag loads from several Google hosts.
       {
         key: "Content-Security-Policy",
-        value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://*.ziina.com; upgrade-insecure-requests",
+        value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://*.ziina.com https://checkout.stripe.com; upgrade-insecure-requests",
       },
       { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
     ];

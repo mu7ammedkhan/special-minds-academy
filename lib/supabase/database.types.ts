@@ -677,6 +677,9 @@ export type Database = {
           status: string
           ziina_payment_intent_id: string | null
           ziina_status: string | null
+          payment_provider: string
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
         }
         Insert: {
           amount_paid?: number
@@ -692,6 +695,9 @@ export type Database = {
           status?: string
           ziina_payment_intent_id?: string | null
           ziina_status?: string | null
+          payment_provider?: string
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
         }
         Update: {
           amount_paid?: number
@@ -707,6 +713,9 @@ export type Database = {
           status?: string
           ziina_payment_intent_id?: string | null
           ziina_status?: string | null
+          payment_provider?: string
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
         }
         Relationships: []
       }
@@ -833,12 +842,20 @@ export type Database = {
       }
     }
     Functions: {
+      attach_ibt_registration_stripe: {
+        Args: { p_registration_id: string; p_session_id: string }
+        Returns: undefined
+      }
       attach_ibt_registration_intent: {
         Args: {
           p_payment_intent_id: string
           p_registration_id: string
           p_status: string
         }
+        Returns: undefined
+      }
+      complete_ibt_registration_stripe: {
+        Args: { p_payment_intent_id: string; p_secret: string; p_session_id: string }
         Returns: undefined
       }
       complete_ibt_registration_payment: {

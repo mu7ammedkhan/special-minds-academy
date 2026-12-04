@@ -200,9 +200,9 @@ export default async function StaffIbtPage() {
         <h2 className="text-lg">Check pending payments</h2>
         <p className="mt-1 text-sm text-soft">
           A payment is recorded when the student comes back to the thank-you page. If someone paid and closed the tab
-          before that, this asks Ziina about every registration still pending and records the ones that went through.
+          before that, this asks Stripe or Ziina about every registration still pending and records the ones that went through.
         </p>
-        <ActionForm action={checkPendingPayments} submitLabel="Check with Ziina" pendingLabel="Checking…" className="mt-4" />
+        <ActionForm action={checkPendingPayments} submitLabel="Check payments" pendingLabel="Checking…" className="mt-4" />
       </div>
 
       {!!unlinked.length && (
