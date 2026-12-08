@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import { signInWithPassword, type LoginState } from "./actions";
 
@@ -24,7 +25,10 @@ export function LoginForm({ next }: { next: string }) {
         <input name="email" type="email" required maxLength={160} autoComplete="email" className={field} />
       </label>
       <label className="grid gap-1.5 text-sm font-medium text-ink">
-        Password
+        <span className="flex items-baseline justify-between">
+          Password
+          <Link href="/forgot-password" className="text-xs font-normal text-bronze underline underline-offset-2">Forgot password?</Link>
+        </span>
         <input name="password" type="password" required maxLength={200} autoComplete="current-password" className={field} />
       </label>
       {state.error && <p className="text-sm text-danger" role="alert">{state.error}</p>}
