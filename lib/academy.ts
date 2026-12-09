@@ -269,8 +269,8 @@ export const IBT_ROUTE = [
 ];
 
 export const IBT_AFTER_ENROL = [
-  { title: "Pay securely", body: "Through Ziina's secure checkout, in a couple of minutes." },
-  { title: "Create your student account", body: `At specialminds.ae, with the same email you paid with — that's how the course unlocks itself.` },
+  { title: "Pay securely", body: "By card, through our secure checkout, in a couple of minutes." },
+  { title: "Create your student account", body: `Here on the academy, with the same email you paid with — that's how the course unlocks itself.` },
   { title: "Work through the 40 hours", body: "Join live or watch the recordings, at your own pace." },
   { title: "Get your certificate", body: "Print it, save it, and add the serial to your CV." },
 ];
@@ -543,7 +543,7 @@ export const ACADEMY_FAQS: FaqItem[] = [
   },
   {
     q: "How do I sign in to my course?",
-    a: "Use Student login at the top of any page. It's the same account as before, on specialminds.ae, where your lessons, quizzes and certificate live.",
+    a: "Use Student login at the top of any page. It's the same email and password you used on specialminds.ae — your lessons, quizzes and certificate are here on the academy now.",
   },
   {
     q: "Does a course guarantee a job?",

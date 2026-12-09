@@ -25,6 +25,7 @@ export default async function AcademyFullPaymentSuccess({ searchParams }: { sear
       )}
       <PaymentResult
         confirmed={confirmed}
+        provider={session_id !== undefined ? "Stripe" : "Ziina"}
         title="You're enrolled."
         lead="Thanks — your payment is confirmed and your seat in IBT Training is secured."
         stepTitle="One more step"

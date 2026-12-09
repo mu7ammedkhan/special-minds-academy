@@ -61,7 +61,7 @@ export default function ContactPage() {
                 <LogIn size={22} className="text-champagne" aria-hidden="true" />
                 <span>
                   <span className="block font-semibold text-white">Already a student?</span>
-                  <span className="block text-sm text-white/70">Sign in to your course on specialminds.ae</span>
+                  <span className="block text-sm text-white/70">Sign in to your course</span>
                 </span>
               </a>
             </li>

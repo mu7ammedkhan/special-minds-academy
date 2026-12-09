@@ -19,6 +19,11 @@ export function stripeEnabled() {
   return !!process.env.STRIPE_SECRET_KEY && process.env.PAYMENT_PROVIDER !== "ziina";
 }
 
+/** The checkout's name, for wording students see ("Secure checkout by Stripe"). */
+export function checkoutProvider(): "Stripe" | "Ziina" {
+  return stripeEnabled() ? "Stripe" : "Ziina";
+}
+
 export type StripeCheckoutSession = {
   id: string;
   url: string | null;

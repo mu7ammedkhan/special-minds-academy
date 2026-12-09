@@ -12,6 +12,7 @@ import { ACADEMY, IBT_AFTER_ENROL, IBT_ROUTE, IBT_UAE_FAQS } from "@/lib/academy
 import { IBT_COHORT_1, IBT_DIRECTOR, IBT_FAQS, IBT_FIT, IBT_TRAINER_NOTE, IBT_VALUE_STACK, IBT_VS_ABAT } from "@/lib/ibt";
 import { DEPOSIT_AED, PATHWAY_CURRICULUM, PATHWAY_FAQS } from "@/lib/ibt-pathway";
 import { buildFaqSchema } from "@/lib/seo";
+import { checkoutProvider } from "@/lib/stripe";
 
 const PRICE = `AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}`;
 
@@ -35,7 +36,7 @@ const FAQS = [
     // The two success pages' instructions, in one answer: the course unlocks
     // itself when the account's email matches the payment's (docs/IBT_PORTAL.md).
     q: "What happens after I pay?",
-    a: "Paid in full: create your student account at specialminds.ae with the same email you paid with, and the course unlocks straight away. Reserved with a deposit: we'll be in touch on WhatsApp or email about the balance, and the course opens as soon as it's settled.",
+    a: "Paid in full: create your student account here on the academy with the same email you paid with, and the course unlocks straight away. Reserved with a deposit: we'll be in touch on WhatsApp or email about the balance, and the course opens as soon as it's settled.",
   },
   PATHWAY_FAQS[2], // deposit refundable
   PATHWAY_FAQS[3], // balance, when due
@@ -295,7 +296,7 @@ export default function IbtCoursePage() {
             intro={`${PRICE} in full, or AED ${DEPOSIT_AED} today to hold your seat. Either way it's the same course.`}
           />
           <div className="mt-12">
-            <EnrolSection />
+            <EnrolSection provider={checkoutProvider()} />
           </div>
         </div>
       </section>
