@@ -90,6 +90,9 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       { source: "/((?!_next/).*)", headers: pageHeaders },
+      // The sign-in links land here and leave with a session cookie: no shared
+      // cache may keep that. (The last rule to set a header wins.)
+      { source: "/auth/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
     ];
     if (NOINDEX) rules.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] });
     return rules;
