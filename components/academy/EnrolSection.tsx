@@ -10,6 +10,7 @@ import { IBT_COHORT_1 } from "@/lib/ibt";
 import { BALANCE_AED, BALANCE_DUE_LABEL, DEPOSIT_AED } from "@/lib/ibt-pathway";
 import { adsSendTo } from "@/lib/google-ads";
 import { stashContact } from "@/lib/enhanced-conversions";
+import { Honeypot } from "@/components/Honeypot";
 
 type Plan = "full" | "deposit";
 type Provider = "Stripe" | "Ziina";
@@ -31,13 +32,7 @@ function stash(form: HTMLFormElement) {
 function Fields() {
   return (
     <>
-      {/* Hidden from people and screen readers; bots fill it, and the server drops those. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Leave this empty
-          <input name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </label>
-      </div>
+      <Honeypot />
       <label className="grid min-w-0 gap-1.5 text-sm font-medium text-ink">
         Full name
         <input name="name" required maxLength={120} autoComplete="name" className={field} />

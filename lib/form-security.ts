@@ -1,14 +1,14 @@
 import "server-only";
 import { headers } from "next/headers";
 import { ACADEMY_URL } from "@/lib/urls";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
+
+export { HONEYPOT_FIELD };
 
 // Guards shared by the public forms (IBT checkout and enquiries). Every one of
 // them writes to the UAE database with the anon key, and every IBT checkout also
 // creates a Ziina payment intent, so they check their input here before doing
 // either.
-
-/** The form field a person never sees. Anything in it means a bot filled the form. */
-export const HONEYPOT_FIELD = "company_website";
 
 export function isBot(formData: FormData): boolean {
   return String(formData.get(HONEYPOT_FIELD) || "").trim() !== "";

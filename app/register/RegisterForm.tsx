@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { CheckCircle2 } from "lucide-react";
 import { registerAccount, type RegisterState } from "./actions";
+import { Honeypot } from "@/components/Honeypot";
 
 const field = "rounded-xl border border-field bg-white px-4 py-3 text-base outline-none focus:border-amethyst";
 
@@ -28,13 +29,7 @@ export function RegisterForm() {
   }
   return (
     <form action={action} className="relative grid gap-4">
-      {/* Hidden from people and screen readers; bots fill it, and the server drops those. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Leave this empty
-          <input name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </label>
-      </div>
+      <Honeypot />
       <label className="grid gap-1.5 text-sm font-medium text-ink">
         Full name
         <input name="name" required maxLength={120} autoComplete="name" className={field} />
