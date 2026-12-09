@@ -170,7 +170,7 @@ export const IBT_FAQS: FaqItem[] = [
   },
   {
     q: "Can I pay in installments?",
-    a: "Not currently — Cohort 1 registration is a single payment of AED 1,499 via Ziina, paid in full to secure your seat.",
+    a: "Not currently — Cohort 1 registration is a single payment of AED 1,499 by card, paid in full to secure your seat.",
   },
   {
     q: "Does completing this guarantee a job?",

@@ -50,7 +50,7 @@ export function PortalPreview() {
         <span className="h-2.5 w-2.5 rounded-full bg-hairline" />
         <span className="h-2.5 w-2.5 rounded-full bg-hairline" />
         <span className="h-2.5 w-2.5 rounded-full bg-hairline" />
-        <span className="ml-3 truncate rounded-full bg-paper px-3 py-0.5 text-[0.65rem] text-soft">specialminds.ae/portal/training</span>
+        <span className="ml-3 truncate rounded-full bg-paper px-3 py-0.5 text-[0.65rem] text-soft">specialminds.academy/portal/training</span>
       </div>
       <div className="grid gap-2 rounded-2xl bg-paper p-3 sm:grid-cols-[1.35fr_1fr]">
         <div className="overflow-hidden rounded-xl bg-amethyst-deep">

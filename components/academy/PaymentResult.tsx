@@ -5,9 +5,9 @@ import { AcademyWhatsAppLink } from "@/components/academy/AcademyWhatsApp";
 import { REGISTER_URL, SIGN_IN_URL } from "@/lib/academy";
 
 /**
- * The shell of both IBT payment confirmations. The account step links to
- * specialminds.ae by full URL: accounts live there, and the course unlocks
- * when the account's email matches the payment's (the signup trigger).
+ * The shell of both IBT payment confirmations. The account step links to the
+ * academy's own sign-up and sign-in; the course unlocks when the account's
+ * email matches the payment's (the signup trigger).
  */
 export function PaymentResult({
   confirmed,
@@ -15,12 +15,15 @@ export function PaymentResult({
   lead,
   stepTitle,
   stepBody,
+  provider,
 }: {
   confirmed: boolean;
   title: string;
   lead: ReactNode;
   stepTitle: string;
   stepBody: ReactNode;
+  /** Who took the payment: "Stripe" when the return carried a session_id. */
+  provider: "Stripe" | "Ziina";
 }) {
   return (
     <section className="shell py-16 md:py-24">
@@ -57,7 +60,7 @@ export function PaymentResult({
             </span>
             <h1 className="mt-5 text-3xl md:text-4xl">Confirming your payment…</h1>
             <p className="mx-auto mt-3 max-w-lg text-soft">
-              We&apos;re still confirming your payment with Ziina — this usually takes a minute or two. If this message doesn&apos;t
+              We&apos;re still confirming your payment with {provider} — this usually takes a minute or two. If this message doesn&apos;t
               update after a few minutes, message us on WhatsApp and we&apos;ll check it manually.
             </p>
           </>

@@ -12,13 +12,14 @@ import { adsSendTo } from "@/lib/google-ads";
 import { stashContact } from "@/lib/enhanced-conversions";
 
 type Plan = "full" | "deposit";
+type Provider = "Stripe" | "Ziina";
 
 const field =
   "w-full min-w-0 rounded-xl border border-field bg-surface px-4 py-3 text-ink outline-none transition focus:border-amethyst focus:ring-2 focus:ring-amethyst/20";
 
 // The tracking on each form is the specialminds.ae form's, unchanged
 // (app/ibt-training/*/RegisterForm.tsx): the same GA flow names, the same
-// enhanced-conversion stash across the Ziina redirect, and the deposit form's
+// enhanced-conversion stash across the checkout redirect, and the deposit form's
 // begin-checkout Ads action. Reports keep counting the same things.
 function stash(form: HTMLFormElement) {
   stashContact({
@@ -69,18 +70,18 @@ function Submit({ label }: { label: string }) {
   );
 }
 
-function Result({ state, amount }: { state: EnrolState; amount: number }) {
+function Result({ state, amount, provider }: { state: EnrolState; amount: number; provider: Provider }) {
   if (state.error) return <p className="text-sm text-danger" role="alert">{state.error}</p>;
   if (state.preview)
     return (
       <p className="rounded-xl bg-apricot/20 p-3 text-sm text-ink" role="status">
-        Preview site: on the live academy this opens Ziina&apos;s secure checkout for AED {amount}. Nothing was saved or charged.
+        Preview site: on the live academy this opens {provider}&apos;s secure checkout for AED {amount}. Nothing was saved or charged.
       </p>
     );
   return null;
 }
 
-function FullForm() {
+function FullForm({ provider }: { provider: Provider }) {
   const [state, action] = useActionState<EnrolState, FormData>(enrolInFull, {});
   return (
     <form
@@ -92,13 +93,13 @@ function FullForm() {
       }}
     >
       <Fields />
-      <Result state={state} amount={IBT_COHORT_1.coursePriceAed} />
+      <Result state={state} amount={IBT_COHORT_1.coursePriceAed} provider={provider} />
       <Submit label={`Enrol — pay AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}`} />
     </form>
   );
 }
 
-function DepositForm() {
+function DepositForm({ provider }: { provider: Provider }) {
   const [state, action] = useActionState<EnrolState, FormData>(reserveWithDeposit, {});
   return (
     <form
@@ -122,13 +123,13 @@ function DepositForm() {
           {BALANCE_DUE_LABEL}. I understand the deposit is fully refunded only if Special Minds cancels my place.
         </span>
       </label>
-      <Result state={state} amount={DEPOSIT_AED} />
+      <Result state={state} amount={DEPOSIT_AED} provider={provider} />
       <Submit label={`Reserve my seat — pay AED ${DEPOSIT_AED}`} />
     </form>
   );
 }
 
-function Enrol({ initialPlan, notice }: { initialPlan: Plan; notice: "cancelled" | "failed" | null }) {
+function Enrol({ initialPlan, notice, provider }: { initialPlan: Plan; notice: "cancelled" | "failed" | null; provider: Provider }) {
   const [plan, setPlan] = useState<Plan>(initialPlan);
   const current = IBT_PLANS[plan];
   return (
@@ -176,7 +177,7 @@ function Enrol({ initialPlan, notice }: { initialPlan: Plan; notice: "cancelled"
           </ul>
         </div>
         <p className="mt-4 flex items-center gap-2 text-xs text-soft">
-          <ShieldCheck size={15} className="text-bronze" aria-hidden="true" /> Secure checkout by Ziina. We never see your card details.
+          <ShieldCheck size={15} className="text-bronze" aria-hidden="true" /> Secure checkout by {provider}. We never see your card details.
         </p>
       </div>
 
@@ -189,33 +190,34 @@ function Enrol({ initialPlan, notice }: { initialPlan: Plan; notice: "cancelled"
           </p>
         )}
         <p className="font-display text-2xl text-ink">{plan === "full" ? "Enrol in IBT Training" : "Reserve your seat"}</p>
-        <p className="mb-6 mt-1 text-sm text-soft">Two minutes, then Ziina&apos;s secure checkout.</p>
+        <p className="mb-6 mt-1 text-sm text-soft">Two minutes, then {provider}&apos;s secure checkout.</p>
         {/* Keyed, so switching plans gives each form its own fresh state. */}
-        {plan === "full" ? <FullForm key="full" /> : <DepositForm key="deposit" />}
+        {plan === "full" ? <FullForm key="full" provider={provider} /> : <DepositForm key="deposit" provider={provider} />}
       </div>
     </div>
   );
 }
 
-function EnrolFromUrl() {
+function EnrolFromUrl({ provider }: { provider: Provider }) {
   const params = useSearchParams();
   const initialPlan: Plan = params.get("plan") === "deposit" ? "deposit" : "full";
   const notice = params.get("cancelled") ? "cancelled" : params.get("failed") ? "failed" : null;
   // Keyed, so following "?plan=deposit#enrol" from the hero swaps the plan
   // even though the page itself doesn't remount.
-  return <Enrol key={`${initialPlan}-${notice}`} initialPlan={initialPlan} notice={notice} />;
+  return <Enrol key={`${initialPlan}-${notice}`} initialPlan={initialPlan} notice={notice} provider={provider} />;
 }
 
 /**
- * The plan (?plan=deposit from the old pathway page and Ziina's return links)
+ * The plan (?plan=deposit from the old pathway page and the checkout's return links)
  * and the cancelled/failed notice are read on the client, inside Suspense, so
  * the course page itself stays static. The fallback is the full form, so the
  * page works before — and without — JavaScript.
  */
-export function EnrolSection() {
+/** provider: the checkout that's live (checkoutProvider() in lib/stripe.ts, read on the server). */
+export function EnrolSection({ provider }: { provider: Provider }) {
   return (
-    <Suspense fallback={<Enrol initialPlan="full" notice={null} />}>
-      <EnrolFromUrl />
+    <Suspense fallback={<Enrol initialPlan="full" notice={null} provider={provider} />}>
+      <EnrolFromUrl provider={provider} />
     </Suspense>
   );
 }

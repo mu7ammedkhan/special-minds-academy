@@ -25,6 +25,7 @@ export default async function AcademyDepositSuccess({ searchParams }: { searchPa
       )}
       <PaymentResult
         confirmed={confirmed}
+        provider={session_id !== undefined ? "Stripe" : "Ziina"}
         title="Your seat is reserved."
         lead={`Thanks — your deposit is confirmed and your seat is reserved. The remaining AED ${BALANCE_AED.toLocaleString("en-US")} is due ${BALANCE_DUE_LABEL}; we'll be in touch on WhatsApp or email with how to pay it and how to get started.`}
         stepTitle="Set up your account now"
