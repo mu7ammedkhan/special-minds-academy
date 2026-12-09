@@ -7,6 +7,7 @@ import { CheckCircle2 } from "lucide-react";
 import { sendAcademyEnquiry, type EnquiryState } from "@/app/actions";
 import { ENQUIRY_COURSES } from "@/lib/academy";
 import { SITE } from "@/lib/site";
+import { Honeypot } from "@/components/Honeypot";
 
 const field =
   "w-full min-w-0 rounded-xl border border-field bg-surface px-4 py-3 text-ink outline-none transition focus:border-amethyst focus:ring-2 focus:ring-amethyst/20";
@@ -60,13 +61,7 @@ export function EnquiryForm({ course = "not-sure", submitLabel = "Send my enquir
   return (
     <form action={action} className="relative grid gap-4">
       <input type="hidden" name="page" value={page} />
-      {/* Hidden from people and screen readers; bots fill it, and the server drops those. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Leave this empty
-          <input name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </label>
-      </div>
+      <Honeypot />
       <label className="grid min-w-0 gap-1.5 text-sm font-medium text-ink">
         Full name
         <input name="name" required maxLength={120} autoComplete="name" className={field} />
