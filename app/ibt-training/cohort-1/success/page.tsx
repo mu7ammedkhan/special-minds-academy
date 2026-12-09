@@ -9,9 +9,10 @@ export const metadata = { title: "Registration received", robots: { index: false
 // builds the link from the request's origin), and where specialminds.ae sends
 // a payment that was in flight when IBT moved. Its conversion is exactly the
 // specialminds.ae page's: same event, flow, Ads action, value and dedupe id.
-export default async function AcademyFullPaymentSuccess({ searchParams }: { searchParams: Promise<{ rid?: string }> }) {
-  const { rid } = await searchParams;
-  const confirmed = (await getIbtPaymentStatus(rid)) === "completed";
+export default async function AcademyFullPaymentSuccess({ searchParams }: { searchParams: Promise<{ rid?: string; session_id?: string }> }) {
+  const { rid, session_id } = await searchParams;
+  // session_id is present when Stripe took the payment, absent for Ziina.
+  const confirmed = (await getIbtPaymentStatus(rid, session_id)) === "completed";
   return (
     <>
       {confirmed && (
