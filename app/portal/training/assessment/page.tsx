@@ -53,6 +53,7 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
   ]);
 
   const videoReady = course.requiredPercent >= COMPLETION_PERCENT;
+  const quizPassMark = config?.quiz_pass_mark ?? 80;
   const finalAttempts = attempts.filter((a) => a.kind === "final");
   const quizAttempts = attempts.filter((a) => a.kind === "quiz");
   const alreadyPassed = !!enrolment.final_assessment_passed_at;
@@ -68,8 +69,8 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
         <p className="eyebrow mt-4">IBT Training</p>
         <h1 className="mt-2 text-3xl md:text-4xl">Assessment</h1>
         <p className="prose-measure mt-3 text-soft">
-          Each module has a short quiz you can take once its lessons are done. The final assessment covers every topic
-          area and is what your certificate depends on.
+          Each module ends with an assessment you take once its lessons are done. Pass it with {quizPassMark}% to open
+          the next module. The final assessment opens once every module assessment is passed.
         </p>
       </div>
 
@@ -100,6 +101,16 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
                 year: "numeric",
               })}
               . Your certificate is issued by our team once this and the coursework are both complete.
+            </p>
+          </div>
+        ) : !course.assessmentsPassed ? (
+          <div className="mt-4 rounded-xl2 border border-dashed border-hairline p-6 text-center">
+            <Lock size={20} className="mx-auto text-soft" aria-hidden="true" />
+            <p className="mt-3 text-sm font-semibold">Opens once every module assessment is passed</p>
+            <p className="mx-auto mt-1 max-w-measure text-sm text-soft">
+              {course.pendingAssessment
+                ? `Next up: the ${course.pendingAssessment.module.title} assessment.`
+                : "Pass the module assessments below and the final unlocks automatically."}
             </p>
           </div>
         ) : !videoReady ? (
@@ -147,12 +158,12 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
       </div>
 
       <div className="card p-6">
-        <h2 className="text-xl">Module quizzes</h2>
+        <h2 className="text-xl">Module assessments</h2>
         <p className="mt-1 text-sm text-soft">
-          Practice, and a check that the material landed. These don&apos;t affect your certificate.
+          Pass each one with {quizPassMark}% to open the next module. You can retake an assessment until you pass.
         </p>
         <ul className="mt-4 grid gap-3">
-          {course.modules.map(({ module, lessons, completedRequired, totalRequired }) => {
+          {course.modules.map(({ module, completedRequired, totalRequired, assessment }) => {
             const done = totalRequired > 0 && completedRequired === totalRequired;
             const moduleQuizzes = quizAttempts.filter((a) => a.module_id === module.id);
             const best = moduleQuizzes.filter((a) => a.submitted_at).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
@@ -160,18 +171,27 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
               <li key={module.id} className="rounded-xl2 border border-hairline p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="font-semibold">{module.title}</p>
+                    <p className="flex items-center gap-2 font-semibold">
+                      {module.title}
+                      {assessment.passed && (
+                        <span className="inline-flex items-center gap-1 text-xs text-bronze">
+                          <CheckCircle2 size={14} aria-hidden="true" /> Passed
+                        </span>
+                      )}
+                    </p>
                     <p className="text-xs text-soft">
                       {completedRequired}/{totalRequired} lessons complete
                       {best && ` · best score ${best.score}%`}
                     </p>
                   </div>
-                  {done ? (
+                  {!assessment.required ? (
+                    <span className="text-xs text-soft">No assessment for this module</span>
+                  ) : done ? (
                     <form action={startAttempt}>
                       <input type="hidden" name="kind" value="quiz" />
                       <input type="hidden" name="module_id" value={module.id} />
-                      <button type="submit" className="btn btn-ghost text-ink">
-                        {moduleQuizzes.length ? "Retake quiz" : "Take the quiz"}
+                      <button type="submit" className={assessment.passed ? "btn btn-ghost text-ink" : "btn btn-primary"}>
+                        {assessment.passed ? "Retake for practice" : moduleQuizzes.length ? "Try again" : "Take the assessment"}
                       </button>
                     </form>
                   ) : (
@@ -183,7 +203,7 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
                 {!!moduleQuizzes.length && (
                   <ul className="mt-3">
                     {moduleQuizzes.map((a) => (
-                      <AttemptRow key={a.id} attempt={a} label={moduleTitles.get(module.id) ?? "Quiz"} />
+                      <AttemptRow key={a.id} attempt={a} label={moduleTitles.get(module.id) ?? "Module assessment"} />
                     ))}
                   </ul>
                 )}
