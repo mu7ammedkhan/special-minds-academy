@@ -13,7 +13,6 @@
 import type { FaqItem } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { IBT_COHORT_1, IBT_TRAINER_NOTE } from "@/lib/ibt";
-import { DEPOSIT_AED, BALANCE_AED, BALANCE_DUE_LABEL } from "@/lib/ibt-pathway";
 import { ACADEMY_URL } from "@/lib/urls";
 
 const aed = (n: number) => `AED ${n.toLocaleString("en-US")}`;
@@ -245,17 +244,6 @@ export const IBT_PLANS = {
       `All ${IBT_COHORT_1.courseHours} hours of coursework`,
       "Certificate of completion",
       "Priority consideration for Special Minds placements",
-    ],
-  },
-  deposit: {
-    key: "deposit" as const,
-    label: "Reserve with a deposit",
-    price: aed(DEPOSIT_AED),
-    note: `Holds your seat today. The remaining ${aed(BALANCE_AED)} is due ${BALANCE_DUE_LABEL}, and the coursework opens once it's settled.`,
-    points: [
-      `100% of the ${aed(DEPOSIT_AED)} goes toward the ${aed(IBT_COHORT_1.coursePriceAed)} fee`,
-      `${aed(BALANCE_AED)} balance ${BALANCE_DUE_LABEL}`,
-      "Non-refundable, unless we cancel your place",
     ],
   },
 };

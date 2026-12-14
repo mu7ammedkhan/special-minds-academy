@@ -50,12 +50,12 @@ const nextConfig = {
       },
       // The old IBT landing paths, and where Ziina sends someone who cancels
       // or whose payment fails (the IBT actions build those links from the
-      // request's own origin): the course page, with the matching option
-      // open. ?cancelled / ?failed ride along so the page can say what
-      // happened. Exact paths only: /ibt-training/*/success are real pages.
-      { source: "/ibt-training", destination: "/courses/ibt-training?plan=full", permanent: false },
-      { source: "/ibt-training/cohort-1", destination: "/courses/ibt-training?plan=full", permanent: false },
-      { source: "/ibt-training/pathway", destination: "/courses/ibt-training?plan=deposit", permanent: false },
+      // request's own origin): the course page. ?cancelled / ?failed ride
+      // along so the page can say what happened. Exact paths only:
+      // /ibt-training/*/success are real pages.
+      { source: "/ibt-training", destination: "/courses/ibt-training", permanent: false },
+      { source: "/ibt-training/cohort-1", destination: "/courses/ibt-training", permanent: false },
+      { source: "/ibt-training/pathway", destination: "/courses/ibt-training", permanent: false },
     ];
   },
   async headers() {
