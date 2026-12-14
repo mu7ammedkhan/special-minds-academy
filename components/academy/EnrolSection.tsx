@@ -93,8 +93,11 @@ function FullForm({ provider }: { provider: Provider }) {
 
 function Enrol({ notice, provider }: { notice: "cancelled" | "failed" | null; provider: Provider }) {
   const plan = IBT_PLANS.full;
+  // data-no-reveal: a form shouldn't slide in under the cursor (ScrollReveal's
+  // own rule). It also keeps ScrollReveal from tagging these columns before
+  // React hydrates this Suspense boundary, which was a hydration mismatch.
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+    <div data-no-reveal className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
       <div>
         <div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-amethyst bg-surface p-5 shadow-lift">
           <span className="flex items-center gap-4">
