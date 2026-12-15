@@ -3,12 +3,14 @@ import { Suspense, useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
-import { Check, ShieldCheck } from "lucide-react";
+import { Check, MessageCircle, ShieldCheck } from "lucide-react";
 import { enrolInFull, type EnrolState } from "@/app/actions";
 import { IBT_PLANS } from "@/lib/academy";
 import { IBT_COHORT_1 } from "@/lib/ibt";
 import { stashContact } from "@/lib/enhanced-conversions";
 import { Honeypot } from "@/components/Honeypot";
+import { reportIbtWhatsAppPayment } from "@/components/academy/AcademyWhatsApp";
+import { SITE } from "@/lib/site";
 
 type Provider = "Stripe" | "Ziina";
 
@@ -62,6 +64,61 @@ function Submit({ label }: { label: string }) {
   );
 }
 
+const PRICE_LABEL = `AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}`;
+
+/** The chat message, with whatever the visitor has already typed into the form. */
+function whatsAppPaymentHref(form: HTMLFormElement | null) {
+  const value = (name: string) =>
+    ((form?.elements.namedItem(name) as HTMLInputElement | null)?.value ?? "").trim();
+  const lines = [
+    `Hi Special Minds Academy! I'd like to enrol in IBT Training (${PRICE_LABEL}) and pay by bank transfer or a payment link.`,
+    ...(
+      [
+        ["Name", value("name")],
+        ["Email", value("email")],
+        ["Phone", value("phone")],
+        ["Emirate", value("emirate")],
+      ] as const
+    )
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${v}`),
+  ];
+  return `${SITE.contact.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+/**
+ * For people who'd rather not pay by card: the team sends bank details or a
+ * payment link in the chat, and staff grant access (Staff → IBT → Grant access)
+ * once the money arrives. The href is a plain link so it works without
+ * JavaScript; on click it picks up whatever has been typed into the form.
+ */
+function WhatsAppPay() {
+  return (
+    <div className="grid gap-2">
+      <div className="flex items-center gap-3 text-xs text-soft" aria-hidden="true">
+        <span className="h-px flex-1 bg-hairline" />
+        or
+        <span className="h-px flex-1 bg-hairline" />
+      </div>
+      <a
+        href={whatsAppPaymentHref(null)}
+        target="_blank"
+        rel="noopener"
+        className="btn btn-ghost w-full justify-center py-3 text-ink"
+        onClick={(e) => {
+          e.currentTarget.href = whatsAppPaymentHref(e.currentTarget.closest("form"));
+          reportIbtWhatsAppPayment();
+        }}
+      >
+        <MessageCircle size={17} aria-hidden="true" /> Pay via WhatsApp instead
+      </a>
+      <p className="text-center text-xs text-soft">
+        Bank transfer or a payment link. Your course opens once we&apos;ve confirmed the payment.
+      </p>
+    </div>
+  );
+}
+
 function Result({ state, amount, provider }: { state: EnrolState; amount: number; provider: Provider }) {
   if (state.error) return <p className="text-sm text-danger" role="alert">{state.error}</p>;
   if (state.preview)
@@ -86,7 +143,8 @@ function FullForm({ provider }: { provider: Provider }) {
     >
       <Fields />
       <Result state={state} amount={IBT_COHORT_1.coursePriceAed} provider={provider} />
-      <Submit label={`Enrol — pay AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}`} />
+      <Submit label={`Enrol — pay ${PRICE_LABEL}`} />
+      <WhatsAppPay />
     </form>
   );
 }
