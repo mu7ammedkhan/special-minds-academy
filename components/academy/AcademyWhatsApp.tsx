@@ -21,11 +21,16 @@ function useIbtPage() {
   return usePathname().includes("/courses/ibt-training");
 }
 
-function report(ibt: boolean, where: string) {
-  sendGAEvent("event", "generate_lead", { flow: ibt ? "ibt_pathway" : "academy", method: "whatsapp", where });
+function report(ibt: boolean, where: string, method = "whatsapp") {
+  sendGAEvent("event", "generate_lead", { flow: ibt ? "ibt_pathway" : "academy", method, where });
   if (!ibt) return;
   const sendTo = adsSendTo("ibtLead");
   if (sendTo && typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: sendTo });
+}
+
+/** A WhatsApp click on the IBT enrol form, from someone choosing to pay by chat: an IBT lead, not a sale. */
+export function reportIbtWhatsAppPayment() {
+  report(true, "enrol-form", "whatsapp_payment");
 }
 
 export function AcademyWhatsAppLink({ className, children, where = "inline" }: { className?: string; children: ReactNode; where?: string }) {
