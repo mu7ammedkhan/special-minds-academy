@@ -5,7 +5,6 @@ import { CourseCard, DarkBand, FaqList, SectionHead } from "@/components/academy
 import { CareerPath } from "@/components/academy/Visuals";
 import { ACADEMY, ACADEMY_FAQS, COURSES, courseBySlug } from "@/lib/academy";
 import { IBT_COHORT_1 } from "@/lib/ibt";
-import { DEPOSIT_AED } from "@/lib/ibt-pathway";
 import { buildFaqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -38,7 +37,7 @@ const ROWS: { label: string; values: string[] }[] = [
   { label: "Format", values: ["Announced with the intake", "100% online, live or recorded", "Announced when it opens", "Announced with the intake"] },
   {
     label: "Fee",
-    values: ["On request", `AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}, or AED ${DEPOSIT_AED} to reserve`, "On request", "On request"],
+    values: ["On request", `AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}`, "On request", "On request"],
   },
   { label: "Status", values: ORDER.map((c) => c.statusLabel) },
 ];

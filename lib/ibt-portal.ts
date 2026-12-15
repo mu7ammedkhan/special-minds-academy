@@ -183,14 +183,15 @@ export type ServedQuestion = {
 /** What ibt_attempt_review() returns, only ever after submission. */
 export type ReviewQuestion = ServedQuestion & {
   chosen_index: number | null;
-  correct_index: number;
+  /** Null on a module assessment until the student has passed that module (0004). */
+  correct_index: number | null;
   is_correct: boolean | null;
   rationale: string | null;
 };
 
 export type StartAttemptResult = {
   ok: boolean;
-  reason?: "bad_kind" | "no_module" | "not_enrolled" | "no_config" | "video_incomplete" | "module_incomplete" | "no_questions";
+  reason?: "bad_kind" | "no_module" | "not_enrolled" | "no_config" | "video_incomplete" | "module_incomplete" | "quizzes_incomplete" | "no_questions";
   attempt_id?: string;
   resumed?: boolean;
   count?: number;
@@ -217,7 +218,8 @@ export const START_ATTEMPT_MESSAGES: Record<string, string> = {
   not_enrolled: "Your enrolment isn't active.",
   no_config: "This cohort isn't configured yet — please let us know.",
   video_incomplete: "Finish the coursework first — the final assessment opens once you've watched 90% of the required video.",
-  module_incomplete: "Finish this module's lessons before taking its quiz.",
+  module_incomplete: "Finish this module's lessons before taking its assessment.",
+  quizzes_incomplete: "Pass every module assessment first — the final assessment opens once they're all passed.",
   no_questions: "No questions have been published for this assessment yet.",
 };
 
@@ -377,8 +379,28 @@ export type LessonState = IbtLessonRow & {
   progress: IbtProgressRow | null;
   percent: number;
   completed: boolean;
-  /** False when an earlier required lesson isn't finished yet. */
+  /**
+   * False when an earlier required lesson isn't finished, or an earlier
+   * module's assessment isn't passed. A completed lesson is always open.
+   */
   unlocked: boolean;
+};
+
+/** One row of ibt_module_quiz_status() (migration 0004). */
+export type ModuleQuizStatus = {
+  module_id: string;
+  has_quiz: boolean;
+  passed: boolean;
+  best_score: number | null;
+};
+
+export type ModuleAssessment = {
+  /** The module has published assessment questions, so it must be passed. */
+  required: boolean;
+  passed: boolean;
+  bestScore: number | null;
+  /** Every required lesson in the module is complete, so it can be taken. */
+  open: boolean;
 };
 
 export type ModuleState = {
@@ -386,6 +408,7 @@ export type ModuleState = {
   lessons: LessonState[];
   completedRequired: number;
   totalRequired: number;
+  assessment: ModuleAssessment;
 };
 
 export type CourseState = {
@@ -398,6 +421,10 @@ export type CourseState = {
   totalSeconds: number;
   /** The first unlocked, unfinished lesson — "continue where you left off". */
   nextLesson: LessonState | null;
+  /** The first module whose assessment is required and not yet passed. */
+  pendingAssessment: ModuleState | null;
+  /** Every module assessment is passed (true when there are none). */
+  assessmentsPassed: boolean;
 };
 
 function orderModules(a: IbtModuleRow, b: IbtModuleRow) {
@@ -413,24 +440,32 @@ function orderLessons(a: IbtLessonRow, b: IbtLessonRow) {
  * progress, and which lessons are unlocked.
  *
  * The unlock rule here intentionally mirrors ibt_lesson_unlocked() in the
- * migration. This copy draws the padlocks; that copy decides whether a write is
- * accepted. Keeping both means the UI stays instant (no round trip per lesson)
- * without the UI being the thing that enforces the gate.
+ * migrations (0004 added the module assessments). This copy draws the
+ * padlocks; that copy decides whether a write is accepted. Keeping both means
+ * the UI stays instant (no round trip per lesson) without the UI being the
+ * thing that enforces the gate.
+ *
+ * quizStatus is ibt_module_quiz_status() for this enrolment. Left out (the
+ * staff view), no module counts as having an assessment.
  */
 export function buildCourseState(
   modules: IbtModuleRow[],
   lessons: IbtLessonRow[],
-  progress: IbtProgressRow[]
+  progress: IbtProgressRow[],
+  quizStatus: ModuleQuizStatus[] = []
 ): CourseState {
   const progressByLesson = new Map(progress.map((p) => [p.lesson_id, p]));
+  const quizByModule = new Map(quizStatus.map((q) => [q.module_id, q]));
   const sortedModules = [...modules].sort(orderModules);
 
   const flat: LessonState[] = [];
   const moduleStates: ModuleState[] = [];
 
   // Single pass in curriculum order: a lesson is unlocked while no required
-  // lesson seen so far is still unfinished.
+  // lesson seen so far is still unfinished and every earlier module's
+  // assessment is passed. A finished lesson stays open for review.
   let allPriorRequiredDone = true;
+  let allPriorAssessmentsPassed = true;
 
   // `mod`, not `module`: assigning to the CommonJS `module` identifier is
   // flagged by @next/next/no-assign-module-variable because a bundler can treat
@@ -451,19 +486,25 @@ export function buildCourseState(
         progress: p,
         percent: Number(p?.percent_watched ?? 0),
         completed,
-        unlocked: allPriorRequiredDone,
+        unlocked: completed || (allPriorRequiredDone && allPriorAssessmentsPassed),
       };
       if (lesson.is_required && !completed) allPriorRequiredDone = false;
       states.push(state);
       flat.push(state);
     }
 
-    moduleStates.push({
-      module: mod,
-      lessons: states,
-      totalRequired: states.filter((l) => l.is_required).length,
-      completedRequired: states.filter((l) => l.is_required && l.completed).length,
-    });
+    const totalRequired = states.filter((l) => l.is_required).length;
+    const completedRequired = states.filter((l) => l.is_required && l.completed).length;
+    const quiz = quizByModule.get(mod.id);
+    const assessment: ModuleAssessment = {
+      required: !!quiz?.has_quiz,
+      passed: !!quiz?.passed,
+      bestScore: quiz?.best_score == null ? null : Number(quiz.best_score),
+      open: completedRequired === totalRequired,
+    };
+    if (assessment.required && !assessment.passed) allPriorAssessmentsPassed = false;
+
+    moduleStates.push({ module: mod, lessons: states, totalRequired, completedRequired, assessment });
   }
 
   const required = flat.filter((l) => l.is_required);
@@ -480,6 +521,8 @@ export function buildCourseState(
     requiredCompleted: required.filter((l) => l.completed).length,
     totalSeconds: flat.reduce((sum, l) => sum + l.duration_seconds, 0),
     nextLesson: flat.find((l) => l.unlocked && !l.completed) ?? null,
+    pendingAssessment: moduleStates.find((m) => m.assessment.required && !m.assessment.passed) ?? null,
+    assessmentsPassed: allPriorAssessmentsPassed,
   };
 }
 

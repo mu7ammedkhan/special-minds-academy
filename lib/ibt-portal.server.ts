@@ -16,6 +16,7 @@ import {
   type IbtLessonRow,
   type IbtModuleRow,
   type IbtProgressRow,
+  type ModuleQuizStatus,
 } from "@/lib/ibt-portal";
 
 /**
@@ -81,7 +82,7 @@ export async function loadCourseState(enrolmentId: string, cohort = DEFAULT_COHO
   const moduleRows = (modules as IbtModuleRow[] | null) ?? [];
   if (!moduleRows.length) return buildCourseState([], [], []);
 
-  const [{ data: lessons }, { data: progress }] = await Promise.all([
+  const [{ data: lessons }, { data: progress }, { data: quizStatus }] = await Promise.all([
     db
       .from("ibt_lessons")
       .select("*")
@@ -89,12 +90,16 @@ export async function loadCourseState(enrolmentId: string, cohort = DEFAULT_COHO
       .eq("is_published", true)
       .order("position", { ascending: true }),
     db.from("ibt_lesson_progress").select("*").eq("enrolment_id", enrolmentId),
+    // Which modules have an assessment, and which this enrolment has passed
+    // (students can't read ibt_questions, which holds the answers).
+    db.rpc("ibt_module_quiz_status", { p_enrolment_id: enrolmentId }),
   ]);
 
   return buildCourseState(
     moduleRows,
     (lessons as IbtLessonRow[] | null) ?? [],
-    (progress as IbtProgressRow[] | null) ?? []
+    (progress as IbtProgressRow[] | null) ?? [],
+    (quizStatus as ModuleQuizStatus[] | null) ?? []
   );
 }
 

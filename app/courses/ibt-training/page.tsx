@@ -10,7 +10,7 @@ import { EnrolSection } from "@/components/academy/EnrolSection";
 import { AcademyWhatsAppLink } from "@/components/academy/AcademyWhatsApp";
 import { ACADEMY, IBT_AFTER_ENROL, IBT_ROUTE, IBT_UAE_FAQS } from "@/lib/academy";
 import { IBT_COHORT_1, IBT_DIRECTOR, IBT_FAQS, IBT_FIT, IBT_TRAINER_NOTE, IBT_VALUE_STACK, IBT_VS_ABAT } from "@/lib/ibt";
-import { DEPOSIT_AED, PATHWAY_CURRICULUM, PATHWAY_FAQS } from "@/lib/ibt-pathway";
+import { PATHWAY_CURRICULUM, PATHWAY_FAQS } from "@/lib/ibt-pathway";
 import { buildFaqSchema } from "@/lib/seo";
 import { checkoutProvider } from "@/lib/stripe";
 
@@ -18,15 +18,15 @@ const PRICE = `AED ${IBT_COHORT_1.coursePriceAed.toLocaleString("en-US")}`;
 
 export const metadata: Metadata = {
   title: "IBT Training — 40-Hour IBT Coursework, Online",
-  description: `The ${IBT_COHORT_1.courseHours}-hour International Behavior Therapist (IBT) coursework, 100% online and taught by a practising BCBA, IBA or QBA. ${PRICE}, or reserve with AED ${DEPOSIT_AED}.`,
+  description: `The ${IBT_COHORT_1.courseHours}-hour International Behavior Therapist (IBT) coursework, 100% online and taught by a practising BCBA, IBA or QBA. ${PRICE}.`,
   keywords: ["IBT course UAE", "IBT training Dubai", "IBT course online", "International Behavior Therapist course", "IBT certification Abu Dhabi", "40 hour IBT training"],
   alternates: { canonical: "/courses/ibt-training" },
   openGraph: { url: "/courses/ibt-training", title: "IBT Training | Special Minds Academy" },
 };
 
-// Both landing pages' questions, without the two that only made sense on one
-// of them (the cohort page's "no instalments" answer is wrong now that the
-// deposit sits on the same page). Order: what it is, how it runs, money, fit.
+// Both landing pages' questions, without the pathway page's deposit and balance
+// answers: the course is paid in full only (the deposit option closed in
+// December 2026). Order: what it is, how it runs, money, fit.
 const FAQS = [
   IBT_FAQS[0], // coursework vs full certification
   PATHWAY_FAQS[0], // accredited?
@@ -36,10 +36,9 @@ const FAQS = [
     // The two success pages' instructions, in one answer: the course unlocks
     // itself when the account's email matches the payment's (docs/IBT_PORTAL.md).
     q: "What happens after I pay?",
-    a: "Paid in full: create your student account here on the academy with the same email you paid with, and the course unlocks straight away. Reserved with a deposit: we'll be in touch on WhatsApp or email about the balance, and the course opens as soon as it's settled.",
+    a: "Create your student account here on the academy with the same email you paid with, and the course unlocks straight away.",
   },
-  PATHWAY_FAQS[2], // deposit refundable
-  PATHWAY_FAQS[3], // balance, when due
+  IBT_FAQS[4], // instalments? no, one payment
   IBT_FAQS[3], // full fee refundable
   IBT_FAQS[6], // experience needed
   IBT_FAQS[7], // already hold RBT
@@ -90,9 +89,6 @@ export default function IbtCoursePage() {
               <Link href="#enrol" className="btn btn-primary">
                 Enrol — {PRICE} <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href="?plan=deposit#enrol" className="btn btn-ghost text-white">
-                Or reserve with AED {DEPOSIT_AED}
-              </Link>
             </div>
           </div>
           <div className="relative">
@@ -110,7 +106,7 @@ export default function IbtCoursePage() {
             <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border border-white/15 bg-amethyst-deep/85 p-4 backdrop-blur-md sm:left-auto sm:right-[-1rem] sm:w-72">
               <p className="text-xs uppercase tracking-wider text-white/60">Tuition</p>
               <p className="font-display text-3xl text-champagne">{PRICE}</p>
-              <p className="text-xs text-white/70">or AED {DEPOSIT_AED} today to hold your seat</p>
+              <p className="text-xs text-white/70">One payment, start straight away</p>
             </div>
           </div>
         </div>
@@ -291,9 +287,9 @@ export default function IbtCoursePage() {
           <SectionHead
             center
             eyebrow="Enrol"
-            title="Choose how"
-            accent="you'd like to pay."
-            intro={`${PRICE} in full, or AED ${DEPOSIT_AED} today to hold your seat. Either way it's the same course.`}
+            title="Start the coursework"
+            accent="today."
+            intro={`${PRICE}, one payment by card. The coursework opens as soon as you create your account.`}
           />
           <div className="mt-12">
             <EnrolSection provider={checkoutProvider()} />
@@ -345,7 +341,7 @@ export default function IbtCoursePage() {
             <p className="font-display text-3xl text-white md:text-4xl">
               Ready for your first credential? <span className="accent">Start with the coursework.</span>
             </p>
-            <p className="mt-2 text-white/70">{PRICE} in full, or AED {DEPOSIT_AED} to reserve.</p>
+            <p className="mt-2 text-white/70">{PRICE}, one payment. Start straight away.</p>
           </div>
           <Link href="#enrol" className="btn btn-primary shrink-0">
             Enrol now <ArrowRight size={16} aria-hidden="true" />

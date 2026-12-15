@@ -2,7 +2,6 @@
 import { randomUUID } from "crypto";
 import { uaeLeadsClient } from "@/lib/supabase/uae-leads";
 import { registerForCohort1 } from "@/app/ibt-training/cohort-1/actions";
-import { reserveSeat } from "@/app/ibt-training/pathway/actions";
 import { ENQUIRY_COURSES } from "@/lib/academy";
 import { LIMITS, TOO_MANY, field, isBot, overLimit, readContact } from "@/lib/form-security";
 
@@ -17,7 +16,7 @@ function missingContact(formData: FormData) {
   return "error" in readContact(formData);
 }
 
-// The academy's two IBT checkouts are the specialminds.ae ones, copied as they
+// The academy's IBT checkout is the specialminds.ae ones, copied as they
 // are (app/ibt-training/*/actions.ts): the same ibt_registrations row, the same
 // Bigin sync (when its keys are set), the same Ziina payment and the same
 // success paths, because the actions send Ziina back to the request's own
@@ -31,15 +30,6 @@ export async function enrolInFull(prev: EnrolState, formData: FormData): Promise
     return { preview: true };
   }
   return registerForCohort1(prev, formData);
-}
-
-export async function reserveWithDeposit(prev: EnrolState, formData: FormData): Promise<EnrolState> {
-  if (PREVIEW) {
-    if (missingContact(formData)) return { error: "Please add your name and a way to reach you." };
-    if (formData.get("terms_accepted") !== "on") return { error: "Please confirm you've read and accept the deposit terms." };
-    return { preview: true };
-  }
-  return reserveSeat(prev, formData);
 }
 
 export type EnquiryState = { ok?: boolean; error?: string; preview?: boolean };

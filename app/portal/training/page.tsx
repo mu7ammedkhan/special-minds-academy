@@ -3,8 +3,9 @@ import { redirect } from "next/navigation";
 import { CheckCircle2, Lock, PlayCircle, Award, GraduationCap, ClipboardCheck } from "lucide-react";
 import { getCurrentAppUser } from "@/lib/auth";
 import { SITE } from "@/lib/site";
-import { getEnrolment, loadCourseState } from "@/lib/ibt-portal.server";
-import { COMPLETION_PERCENT, formatDuration, type LessonState } from "@/lib/ibt-portal";
+import { getCohortConfig, getEnrolment, loadCourseState } from "@/lib/ibt-portal.server";
+import { COMPLETION_PERCENT, formatDuration, type LessonState, type ModuleState } from "@/lib/ibt-portal";
+import { startAttempt } from "./actions";
 
 export const metadata = { title: "IBT Training", robots: { index: false } };
 
@@ -57,8 +58,8 @@ function LessonRow({ lesson }: { lesson: LessonState }) {
         <div
           role="group"
           aria-disabled="true"
-          aria-label={`Locked — finish the earlier lessons to unlock "${lesson.title}"`}
-          title={`Finish the earlier lessons to unlock "${lesson.title}"`}
+          aria-label={`Locked — finish the earlier lessons and assessments to unlock "${lesson.title}"`}
+          title={`Finish the earlier lessons and assessments to unlock "${lesson.title}"`}
         >
           {inner}
         </div>
@@ -71,6 +72,46 @@ function LessonRow({ lesson }: { lesson: LessonState }) {
       <Link href={`/portal/training/${lesson.slug}`} className="block hover:bg-paper">
         {inner}
       </Link>
+    </li>
+  );
+}
+
+/** The last row of a module: its assessment, which opens the next module. */
+function AssessmentRow({ mod, passMark }: { mod: ModuleState; passMark: number }) {
+  const { assessment, module } = mod;
+  if (!assessment.required) return null;
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-3 bg-paper/60 px-4 py-3.5">
+      <span className="flex items-center gap-3">
+        {assessment.passed ? (
+          <CheckCircle2 size={18} className="shrink-0 text-bronze" aria-hidden="true" />
+        ) : assessment.open ? (
+          <ClipboardCheck size={18} className="shrink-0 text-amethyst" aria-hidden="true" />
+        ) : (
+          <Lock size={18} className="shrink-0 text-soft" aria-hidden="true" />
+        )}
+        <span>
+          <span className={`block text-sm font-semibold ${!assessment.passed && !assessment.open ? "text-soft" : ""}`}>
+            Module assessment
+          </span>
+          <span className="block text-xs text-soft">
+            {assessment.passed
+              ? `Passed${assessment.bestScore != null ? ` · ${assessment.bestScore}%` : ""}`
+              : assessment.open
+                ? `Pass with ${passMark}% to open the next module${assessment.bestScore != null ? ` · best so far ${assessment.bestScore}%` : ""}`
+                : "Opens when you finish this module's lessons"}
+          </span>
+        </span>
+      </span>
+      {!assessment.passed && assessment.open && (
+        <form action={startAttempt}>
+          <input type="hidden" name="kind" value="quiz" />
+          <input type="hidden" name="module_id" value={module.id} />
+          <button type="submit" className="btn btn-primary py-2 text-sm">
+            {assessment.bestScore != null ? "Try again" : "Take the assessment"}
+          </button>
+        </form>
+      )}
     </li>
   );
 }
@@ -114,7 +155,10 @@ export default async function TrainingHomePage() {
     );
   }
 
-  const course = await loadCourseState(enrolment.id, enrolment.cohort);
+  const [course, config] = await Promise.all([loadCourseState(enrolment.id, enrolment.cohort), getCohortConfig(enrolment.cohort)]);
+  const passMark = config?.quiz_pass_mark ?? 80;
+  // When no lesson is open, the next step is the assessment that's in the way.
+  const assessmentNext = !course.nextLesson && course.pendingAssessment?.assessment.open ? course.pendingAssessment : null;
 
   return (
     <section className="shell grid gap-8 py-10 md:py-14">
@@ -124,7 +168,8 @@ export default async function TrainingHomePage() {
           {course.requiredCompleted === 0 ? "Let's get started." : "Welcome back."}
         </h1>
         <p className="prose-measure mt-3 text-soft">
-          Lessons unlock in order — watch {COMPLETION_PERCENT}% of one to open the next.
+          Lessons unlock in order — watch {COMPLETION_PERCENT}% of one to open the next. Each module ends with an
+          assessment: pass it with {passMark}% to open the next module.
         </p>
       </div>
 
@@ -137,12 +182,21 @@ export default async function TrainingHomePage() {
               {course.requiredCompleted} of {course.requiredLessons} required lessons complete
             </p>
           </div>
-          {course.nextLesson && (
+          {course.nextLesson ? (
             <Link href={`/portal/training/${course.nextLesson.slug}`} className="btn btn-primary">
               <PlayCircle size={16} />
               {course.requiredCompleted === 0 ? "Start lesson 1" : "Continue"}
             </Link>
-          )}
+          ) : assessmentNext ? (
+            <form action={startAttempt}>
+              <input type="hidden" name="kind" value="quiz" />
+              <input type="hidden" name="module_id" value={assessmentNext.module.id} />
+              <button type="submit" className="btn btn-primary">
+                <ClipboardCheck size={16} />
+                Take the {assessmentNext.module.title} assessment
+              </button>
+            </form>
+          ) : null}
         </div>
         <div
           className="mt-4 h-2 overflow-hidden rounded-full bg-hairline"
@@ -166,16 +220,16 @@ export default async function TrainingHomePage() {
             <p className="font-semibold">
               {enrolment.final_assessment_passed_at
                 ? "Final assessment passed"
-                : course.requiredPercent >= COMPLETION_PERCENT
+                : course.requiredPercent >= COMPLETION_PERCENT && course.assessmentsPassed
                   ? "Your final assessment is ready"
-                  : "Assessment"}
+                  : "Assessments"}
             </p>
             <p className="text-sm text-soft">
               {enrolment.final_assessment_passed_at
                 ? `Recorded${enrolment.final_assessment_score != null ? ` at ${enrolment.final_assessment_score}%` : ""}.`
-                : course.requiredPercent >= COMPLETION_PERCENT
-                  ? "You've watched enough of the coursework — the final assessment is open."
-                  : `Module quizzes unlock as you finish each module. The final opens at ${COMPLETION_PERCENT}% of the coursework.`}
+                : course.requiredPercent >= COMPLETION_PERCENT && course.assessmentsPassed
+                  ? "You've finished the coursework and passed every module assessment — the final assessment is open."
+                  : `Each module's assessment opens when you finish its lessons. The final opens once every module assessment is passed and you've watched ${COMPLETION_PERCENT}% of the coursework.`}
             </p>
           </div>
         </div>
@@ -220,26 +274,30 @@ export default async function TrainingHomePage() {
       )}
 
       <div className="grid gap-6">
-        {course.modules.map(({ module, lessons, completedRequired, totalRequired }) => (
-          <div key={module.id} className="card overflow-hidden">
-            <div className="border-b border-hairline p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-xl">{module.title}</h2>
-                <span className="text-xs text-soft">
-                  {completedRequired}/{totalRequired} complete
-                </span>
+        {course.modules.map((mod) => {
+          const { module, lessons, completedRequired, totalRequired } = mod;
+          return (
+            <div key={module.id} className="card overflow-hidden">
+              <div className="border-b border-hairline p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="text-xl">{module.title}</h2>
+                  <span className="text-xs text-soft">
+                    {completedRequired}/{totalRequired} complete
+                  </span>
+                </div>
+                {module.topic_area && <p className="eyebrow mt-1 text-[0.65rem]">{module.topic_area}</p>}
+                {module.summary && <p className="mt-2 text-sm text-soft">{module.summary}</p>}
               </div>
-              {module.topic_area && <p className="eyebrow mt-1 text-[0.65rem]">{module.topic_area}</p>}
-              {module.summary && <p className="mt-2 text-sm text-soft">{module.summary}</p>}
+              <ul>
+                {lessons.map((lesson) => (
+                  <LessonRow key={lesson.id} lesson={lesson} />
+                ))}
+                {!lessons.length && <li className="px-4 py-4 text-sm text-soft">No lessons published in this module yet.</li>}
+                <AssessmentRow mod={mod} passMark={passMark} />
+              </ul>
             </div>
-            <ul>
-              {lessons.map((lesson) => (
-                <LessonRow key={lesson.id} lesson={lesson} />
-              ))}
-              {!lessons.length && <li className="px-4 py-4 text-sm text-soft">No lessons published in this module yet.</li>}
-            </ul>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -998,6 +998,15 @@ export type Database = {
         Args: { p_enrolment_id: string; p_lesson_id: string }
         Returns: boolean
       }
+      ibt_module_quiz_status: {
+        Args: { p_enrolment_id: string }
+        Returns: {
+          best_score: number | null
+          has_quiz: boolean
+          module_id: string
+          passed: boolean
+        }[]
+      }
       ibt_owns_enrolment: { Args: { p_enrolment_id: string }; Returns: boolean }
       ibt_partner_list: {
         Args: never

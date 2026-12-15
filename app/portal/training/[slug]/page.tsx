@@ -43,6 +43,17 @@ export default async function LessonPage({
   const next = course.lessons[index + 1] ?? null;
   const previous = course.lessons[index - 1] ?? null;
 
+  // After a module's last lesson, "next" is the module's assessment while it
+  // still has to be passed: the next module's lessons stay locked until then.
+  const ownModule = course.modules.find((m) => m.module.id === lesson.moduleId);
+  const assessmentNext =
+    !!ownModule &&
+    ownModule.lessons[ownModule.lessons.length - 1]?.id === lesson.id &&
+    ownModule.assessment.required &&
+    !ownModule.assessment.passed;
+  const nextHref = assessmentNext ? "/portal/training/assessment" : next ? `/portal/training/${next.slug}` : null;
+  const nextTitle = assessmentNext ? `${ownModule.module.title} assessment` : next?.title ?? null;
+
   // A locked lesson renders its own page instead of redirecting: someone who
   // followed a bookmark deserves to be told which lesson is in the way, not
   // bounced silently. The server-side gate that actually matters is in
@@ -50,6 +61,12 @@ export default async function LessonPage({
   // even if this page were bypassed.
   if (!lesson.unlocked) {
     const blocker = course.lessons.slice(0, index).find((l) => l.is_required && !l.completed);
+    // Or an earlier module's assessment, if it comes before any unfinished lesson.
+    const moduleIndex = (id: string) => course.modules.findIndex((m) => m.module.id === id);
+    const gate = course.modules
+      .slice(0, moduleIndex(lesson.moduleId))
+      .find((m) => m.assessment.required && !m.assessment.passed);
+    const gateFirst = gate && (!blocker || moduleIndex(blocker.moduleId) > moduleIndex(gate.module.id));
     return (
       <section className="shell max-w-measure py-16">
         <Link href="/portal/training" className="inline-flex items-center gap-2 text-sm text-soft hover:text-ink">
@@ -59,7 +76,11 @@ export default async function LessonPage({
         <h1 className="mt-3 text-3xl">{lesson.title} is locked</h1>
         <p className="mt-4 text-soft">
           Lessons open in order.{" "}
-          {blocker ? (
+          {gateFirst ? (
+            <>
+              Pass the <strong>{gate.module.title}</strong> assessment and the next module opens.
+            </>
+          ) : blocker ? (
             <>
               Finish <strong>{blocker.title}</strong> — you&apos;re {blocker.percent}% through it — and this one unlocks.
             </>
@@ -67,10 +88,16 @@ export default async function LessonPage({
             <>Work through the earlier lessons and this one will unlock.</>
           )}
         </p>
-        {blocker && (
-          <Link href={`/portal/training/${blocker.slug}`} className="btn btn-primary mt-6">
-            Go to {blocker.title}
+        {gateFirst ? (
+          <Link href="/portal/training/assessment" className="btn btn-primary mt-6">
+            Go to the assessment
           </Link>
+        ) : (
+          blocker && (
+            <Link href={`/portal/training/${blocker.slug}`} className="btn btn-primary mt-6">
+              Go to {blocker.title}
+            </Link>
+          )
         )}
       </section>
     );
@@ -144,8 +171,8 @@ export default async function LessonPage({
               resumeAt={lesson.progress?.furthest_second ?? 0}
               initialPercent={lesson.percent}
               initialCompleted={lesson.completed}
-              nextHref={next ? `/portal/training/${next.slug}` : null}
-              nextTitle={next?.title ?? null}
+              nextHref={nextHref}
+              nextTitle={nextTitle}
             />
           )}
         </div>

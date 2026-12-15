@@ -30,7 +30,7 @@ export default async function AttemptPage({
   const attempt = attemptRow as IbtAttemptRow | null;
   if (!attempt) notFound();
 
-  const kindLabel = attempt.kind === "final" ? "final assessment" : "quiz";
+  const kindLabel = attempt.kind === "final" ? "final assessment" : "module assessment";
   const submitted = !!attempt.submitted_at;
 
   // Two different RPCs on purpose: before submission the answer key must not be
@@ -83,6 +83,9 @@ export default async function AttemptPage({
   }));
 
   const passed = !!attempt.passed;
+  // Null on a module assessment the student hasn't passed yet (0004): they see
+  // which answers were wrong, not what the right ones are.
+  const keyShown = review.some((q) => q.correct_index != null);
 
   return (
     <section className="shell grid gap-6 py-8 md:py-12">
@@ -110,6 +113,12 @@ export default async function AttemptPage({
             {attempt.kind === "final" && !passed && (
               <Link href="/portal/training/assessment" className="btn btn-primary">Re-sit the assessment</Link>
             )}
+            {attempt.kind === "quiz" && passed && (
+              <Link href="/portal/training" className="btn btn-primary">Continue the course</Link>
+            )}
+            {attempt.kind === "quiz" && !passed && (
+              <Link href="/portal/training/assessment" className="btn btn-primary">Try again</Link>
+            )}
             {attempt.kind === "final" && passed && enrolment.certificate_issued_at && (
               <Link href="/portal/training/certificate" className="btn btn-primary">
                 <Award size={16} /> View your certificate
@@ -118,6 +127,14 @@ export default async function AttemptPage({
             <Link href="/portal/training/assessment" className="btn btn-ghost text-ink">Back to assessment</Link>
           </div>
         </div>
+
+        {attempt.kind === "quiz" && (
+          <p className="mt-4 rounded-xl2 border border-hairline bg-paper p-4 text-sm text-soft">
+            {passed
+              ? "Well done — this module is complete and the next one is open."
+              : `You need ${attempt.pass_mark}% to open the next module. Look again at the questions you got wrong, rewatch the lessons if it helps, and try again whenever you're ready.`}
+          </p>
+        )}
 
         {attempt.kind === "final" && passed && !enrolment.certificate_issued_at && (
           <p className="mt-4 rounded-xl2 border border-hairline bg-paper p-4 text-sm text-soft">
@@ -129,6 +146,9 @@ export default async function AttemptPage({
 
       <div className="grid gap-4">
         <h2 className="text-xl">Your answers</h2>
+        {!keyShown && attempt.kind === "quiz" && (
+          <p className="-mt-2 text-sm text-soft">The correct answers show here once you&apos;ve passed this assessment.</p>
+        )}
         <ol className="grid gap-4">
           {review.map((q) => (
             <li key={q.question_id} className="card p-5">
@@ -139,8 +159,9 @@ export default async function AttemptPage({
               {q.topic_area && <p className="eyebrow mt-1 text-[0.62rem]">{q.topic_area}</p>}
               <ul className="mt-3 grid gap-1.5">
                 {q.options.map((option, index) => {
-                  const isKey = index === q.correct_index;
                   const isChosen = index === q.chosen_index;
+                  // Without the key, the chosen answer is marked by is_correct alone.
+                  const isKey = q.correct_index != null ? index === q.correct_index : isChosen && !!q.is_correct;
                   return (
                     <li
                       key={index}
@@ -154,7 +175,9 @@ export default async function AttemptPage({
                       <span>
                         {option}
                         {isChosen && !isKey && <span className="ml-2 text-xs text-danger">your answer</span>}
-                        {isKey && !isChosen && <span className="ml-2 text-xs text-bronze">correct answer</span>}
+                        {isKey && !isChosen && q.correct_index != null && (
+                          <span className="ml-2 text-xs text-bronze">correct answer</span>
+                        )}
                         {isKey && isChosen && <span className="ml-2 text-xs text-bronze">your answer — correct</span>}
                       </span>
                     </li>
