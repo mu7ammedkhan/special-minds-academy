@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { RegisterForm } from "./RegisterForm";
 
-export const metadata: Metadata = { title: "Create your student account", robots: { index: false } };
+export const metadata: Metadata = { title: "Create your student account", robots: { index: false, follow: false } };
 
 export default async function RegisterPage() {
   const supabase = await createClient();

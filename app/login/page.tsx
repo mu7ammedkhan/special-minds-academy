@@ -6,7 +6,7 @@ import { ACADEMY_WHATSAPP } from "@/lib/academy";
 import { safeNext } from "@/lib/safe-next";
 import { LoginForm } from "./LoginForm";
 
-export const metadata: Metadata = { title: "Student login", robots: { index: false } };
+export const metadata: Metadata = { title: "Student login", robots: { index: false, follow: false } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next: rawNext, error } = await searchParams;

@@ -8,7 +8,7 @@ import { getPartnerContext, ibtDb } from "@/lib/ibt-portal.server";
 import { SITE } from "@/lib/site";
 import { signOut } from "@/app/portal/actions";
 
-export const metadata: Metadata = { robots: { index: false } };
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const NAV: [string, string][] = [
   ["/partner", "Overview"],

@@ -11,7 +11,7 @@ import { StaffNav, type StaffNavItem } from "@/components/staff/StaffNav";
 // Ported from specialminds.ae (app/staff/layout.tsx). The UAE workspace has
 // the whole CRM in its sidebar; the Academy's is the IBT tab alone, with its
 // sections as the navigation.
-export const metadata: Metadata = { robots: { index: false } };
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const NAV: StaffNavItem[] = [
   { href: "/staff/ibt", label: "Enrolments", icon: <GraduationCap /> },
