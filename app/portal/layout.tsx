@@ -7,7 +7,7 @@ import { hasIbtAccess } from "@/lib/ibt-portal.server";
 import { ACADEMY_WHATSAPP } from "@/lib/academy";
 import { signOut } from "./actions";
 
-export const metadata: Metadata = { robots: { index: false } };
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 // Ported from specialminds.ae (app/portal/layout.tsx), cut down to the IBT
 // course: the Academy portal is the course and nothing else.

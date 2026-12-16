@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ACADEMY_WHATSAPP } from "@/lib/academy";
 import { ForgotForm } from "./ForgotForm";
 
-export const metadata: Metadata = { title: "Forgot your password?", robots: { index: false } };
+export const metadata: Metadata = { title: "Forgot your password?", robots: { index: false, follow: false } };
 
 export default async function ForgotPasswordPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
