@@ -5,7 +5,7 @@ import type { Guide } from "./types";
 
 export const guide: Guide = {
   slug: "discrete-trial-training",
-  category: "ABA skills",
+  category: "Teaching skills",
   title: "Discrete trial training (DTT): how to run a trial, step by step",
   metaTitle: "Discrete Trial Training (DTT): Step-by-Step Guide",
   description:
@@ -124,7 +124,7 @@ export const guide: Guide = {
   sources: ["ncaep", "ibaoIbtHandbook"],
   checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["prompting-and-prompt-fading", "reinforcement-in-aba", "aba-data-collection-methods", "ibt-exam"],
+  relatedGuides: ["natural-environment-teaching", "prompting-and-prompt-fading", "generalisation-and-maintenance", "ibt-exam"],
   published: "2026-12-21",
   updated: "2026-12-21",
 };

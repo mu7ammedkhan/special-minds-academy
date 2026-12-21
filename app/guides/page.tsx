@@ -20,7 +20,8 @@ const INTRO: Record<(typeof GUIDE_CATEGORIES)[number], string> = {
   ABAT: "QABA's Applied Behavior Analysis Technician, requirement by requirement.",
   "Analyst level": "QASP-S, IBA, QBA and BCBA: the credentials for people who supervise and design programmes.",
   "Careers and training": "Working in ABA and inclusion in the UAE: qualifications, licensing, interviews and choosing training.",
-  "ABA skills": "The techniques you'll use every day, explained for people learning the work.",
+  "Teaching skills": "How to teach a new skill in ABA, one technique at a time, for people learning the work.",
+  "Behaviour, data and practice": "Understanding behaviour, following a plan, recording it well and working ethically.",
 };
 
 const collection = {

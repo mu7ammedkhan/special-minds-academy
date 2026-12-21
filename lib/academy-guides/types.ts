@@ -38,7 +38,7 @@ export type GuideSection = {
   blocks: GuideBlock[];
 };
 
-export const GUIDE_CATEGORIES = ["IBT", "ABAT", "Analyst level", "Careers and training", "ABA skills"] as const;
+export const GUIDE_CATEGORIES = ["IBT", "ABAT", "Analyst level", "Careers and training", "Teaching skills", "Behaviour, data and practice"] as const;
 export type GuideCategory = (typeof GUIDE_CATEGORIES)[number];
 
 export type Guide = {
