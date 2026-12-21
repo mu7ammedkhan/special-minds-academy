@@ -104,7 +104,7 @@ export const IBT_NEXT_STEPS = [
 export const IBT_FIT = {
   goodFit: [
     "You're already working as an LSA, shadow teacher or SEN support role and want a credential that's recognised UAE-wide.",
-    "You're new to the field and want a structured, clinically-taught way in.",
+    "You're new to the field and want a structured way in, taught by practising analysts.",
     "You're a psychology student or parent who wants to properly understand ABA, not just informally.",
   ],
   notFit: [
@@ -137,7 +137,7 @@ export const IBT_DIRECTOR = {
 // for this page. That source gives role and location but no name, so none
 // is invented here either.
 export const IBT_TESTIMONIAL = {
-  quote: "It's the first agency where I felt like someone had my back clinically, not just administratively.",
+  quote: "It's the first agency where I felt like someone had my back professionally, not just administratively.",
   context: "LSA, Abu Dhabi",
 };
 

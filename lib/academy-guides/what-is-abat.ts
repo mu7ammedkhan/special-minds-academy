@@ -158,7 +158,7 @@ export const guide: Guide = {
         },
         {
           type: "p",
-          text: "QABA sets the QASP-S requirements, so check its current rules for that step. For the QBA, QABA asks for:",
+          text: "[QASP-S](/guides/what-is-qasp-s) needs a bachelor's degree, 188 hours of coursework and 1,000 supervised hours. For the QBA, QABA asks for:",
         },
         {
           type: "list",
@@ -216,9 +216,9 @@ export const guide: Guide = {
       a: "Not yet. Our ABAT course isn't open, and QABA only counts ABAT coursework from its approved coursework providers. You can register interest on our ABAT Training page; our IBT coursework is open now.",
     },
   ],
-  sources: ["qabaAbat", "qabaProviders", "qabaQba", "ibaoIbt", "ibaoIbtRequirements", "ibaoIba", "ibaoOct2025", "bacbInternational"],
+  sources: ["qabaAbat", "qabaQasp", "qabaProviders", "qabaQba", "ibaoIbt", "ibaoIbtRequirements", "ibaoIba", "ibaoOct2025", "bacbInternational"],
   relatedCourses: ["abat-training", "ibt-training"],
-  relatedGuides: ["abat-requirements", "ibt-vs-abat-vs-rbt", "what-is-ibt", "can-i-become-an-rbt-or-bcba-in-the-uae"],
+  relatedGuides: ["abat-requirements", "what-is-qasp-s", "ibt-vs-abat-vs-rbt", "can-i-become-an-rbt-or-bcba-in-the-uae"],
   published: "2026-11-12",
   updated: "2026-11-12",
 };

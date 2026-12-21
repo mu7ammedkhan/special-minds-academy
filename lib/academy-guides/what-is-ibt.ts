@@ -66,7 +66,7 @@ export const guide: Guide = {
         },
         {
           type: "p",
-          text: "The setting shapes the job. In a school, an IBT may work as a shadow teacher or learning support assistant (LSA) beside a single child; at home, sessions fit around the family's routine; in a therapy centre, the IBT is part of a wider clinical team.",
+          text: "The setting shapes the job. In a school, an IBT may work as a shadow teacher or learning support assistant (LSA) beside a single child; at home, sessions fit around the family's routine; in a therapy centre, the IBT is part of a wider therapy team.",
         },
       ],
     },
@@ -126,15 +126,15 @@ export const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "You meet three requirements, all set by IBAO: a 40-hour training, 300 hours of supervised practice and a pass in IBAO's online exam. Registering with IBAO costs US$120, and the exam is included.",
+          text: "You register with IBAO first (US$120, exam included), then complete a 40-hour training and 300 hours of supervised practice, and pass its online exam.",
         },
         {
           type: "list",
           ordered: true,
           items: [
             "Coursework: 40 hours across IBAO's seven content areas. IBAO's requirements ask for it to come from an Approved Content Provider that IBAO recognises, so ask any provider, us included, before you pay. IBAO gives 2 to 10 weeks as the usual time.",
-            "Supervised practice: 300 hours under a supervisor who meets IBAO's requirements, plus supervision-related tasks and activities.",
-            "The exam: IBAO's own, taken online. Once you've met every requirement and passed, IBAO issues the credential.",
+            "Supervised practice: 300 hours under a supervisor who meets IBAO's requirements, with two skills tests. [How the hours work](/guides/ibt-supervised-practice-hours).",
+            "The exam: 75 questions in 2 hours, taken online. Once you've met every requirement and passed, IBAO issues the credential. [About the exam](/guides/ibt-exam).",
           ],
         },
         {
@@ -192,11 +192,11 @@ export const guide: Guide = {
     },
     {
       q: "Do I need a degree to become an IBT?",
-      a: "IBAO sets the eligibility rules for IBT, and the IBAO pages we read in November 2026 don't state an education requirement. Confirm the current rules with IBAO before you register. A degree does come in at the next level: IBA asks for a bachelor's degree, or the regional equivalent of two years of post-secondary study.",
+      a: "No. IBAO's handbook asks for a high school diploma or regional equivalent. A degree does come in at the next level: IBA asks for a bachelor's degree, or the regional equivalent of two years of post-secondary study.",
     },
     {
       q: "Can an IBT work without a supervisor?",
-      a: "No. An IBT delivers a programme that a supervising analyst has designed and oversees; designing and running programmes independently is analyst-level work, which is what IBA is for. IBAO sets any ongoing supervision rules once you're credentialed, so check its current requirements.",
+      a: "No. An IBT delivers a programme that a supervising analyst has designed and oversees; designing and running programmes independently is analyst-level work, which is what IBA is for. Once you're certified, IBAO still requires at least 1 hour of supervision every month.",
     },
     {
       q: "How long does IBT certification take?",
@@ -207,9 +207,10 @@ export const guide: Guide = {
       a: "IBT is an international credential from IBAO, open to people living in the UAE; it isn't issued by a UAE authority. Employers set their own requirements, so ask the school, centre or agency you want to work for which credential it looks for, and check with the relevant regulator if a role needs more.",
     },
   ],
-  sources: ["ibaoIbt", "ibaoIbtRequirements", "ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaAbat", "bacbRbt", "bacbInternational"],
+  sources: ["ibaoIbt", "ibaoIbtHandbook", "ibaoIbtRequirements", "ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaAbat", "bacbRbt", "bacbInternational"],
+  checked: "December 2026",
   relatedCourses: ["ibt-training", "iba-training"],
-  relatedGuides: ["how-to-become-an-ibt-in-the-uae", "ibt-requirements", "ibt-vs-abat-vs-rbt", "iba-requirements"],
+  relatedGuides: ["how-to-become-an-ibt-in-the-uae", "ibt-training-syllabus", "ibt-requirements", "ibt-vs-abat-vs-rbt"],
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-21",
 };

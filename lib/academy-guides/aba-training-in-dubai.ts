@@ -207,7 +207,7 @@ export const guide: Guide = {
     },
     {
       q: "Do I need a degree to start ABA training?",
-      a: "Not for QABA's ABAT, which asks for applicants aged 18 or over with a high school diploma or national equivalent. IBAO sets IBT eligibility, so check its current rules. The analyst level asks for more: a bachelor's degree, or the regional equivalent of two years of post-secondary study, for IBA's Experience route, and a master's degree for QBA.",
+      a: "Not for the technician credentials. QABA's ABAT asks for applicants aged 18 or over with a high school diploma or national equivalent, and IBAO's IBT asks for a high school diploma or regional equivalent. The analyst level asks for more: a bachelor's degree, or the regional equivalent of two years of post-secondary study, for IBA's Experience route, and a master's degree for QBA.",
     },
     {
       q: "Are there ABA courses in Abu Dhabi?",
@@ -218,9 +218,10 @@ export const guide: Guide = {
       a: "No course can promise that, and one that does is a red flag. A credential from a named board, plus real supervised experience, makes you a stronger candidate. IBT graduates can join the Special Minds placement pool, but placement is best-effort and never guaranteed.",
     },
   ],
-  sources: ["ibaoIbt", "ibaoIbtRequirements", "ibaoIbaRequirements", "qabaAbat", "qabaProviders", "qabaQba", "bacbInternational"],
+  sources: ["ibaoIbt", "ibaoIbtHandbook", "ibaoIbtRequirements", "ibaoIbaRequirements", "qabaAbat", "qabaProviders", "qabaQba", "bacbInternational"],
+  checked: "December 2026",
   relatedCourses: ["ibt-training", "abat-training", "iba-training"],
-  relatedGuides: ["ibt-vs-abat-vs-rbt", "how-to-become-an-ibt-in-the-uae", "can-i-become-an-rbt-or-bcba-in-the-uae", "aba-career-path-uae"],
+  relatedGuides: ["ibt-training-syllabus", "ibt-vs-abat-vs-rbt", "aba-therapist-licence-uae", "how-to-become-an-ibt-in-the-uae"],
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-21",
 };

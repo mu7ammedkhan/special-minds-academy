@@ -6,9 +6,14 @@
 // which. If a figure isn't here, the guides don't state it — an unverified
 // number on an exam, fee or requirement is a promise a reader may act on.
 //
+// The IBT rows were re-read on 21 December 2026 against version 5 of IBAO's IBT
+// Handbook, which states the exam format, the education requirement and the
+// upkeep rules that the November pass couldn't find. Where it differs from the
+// 2021 PDF (group size, ongoing supervision), the handbook is the newer text.
+//
 // What is deliberately NOT here, because no issuer page we read states it:
-//   - the IBT exam's format, length and pass mark, and IBT renewal rules;
-//   - IBAO's education requirement for IBT;
+//   - the IBT exam's pass mark, and a minimum age for IBT;
+//   - pay. Published UAE figures contradict each other too badly to quote;
 //   - current RBT fees and the detail of the BACB's 2026 RBT changes.
 // Write around these ("IBAO sets the exam; check its current rules") rather
 // than estimating them.
@@ -28,6 +33,10 @@ export const SOURCES = {
   ibaoIbtRequirements: {
     label: "IBAO: International Behavior Therapist Requirements (2021, v100)",
     url: "https://theibao.com/docs/IBT-Requirements-v100.pdf",
+  },
+  ibaoIbtHandbook: {
+    label: "IBAO: IBT Handbook (version 5)",
+    url: "https://theibao.com/documents/ibt-handbook?language=English",
   },
   ibaoIba: {
     label: "IBAO: International Behavior Analyst",
@@ -49,6 +58,18 @@ export const SOURCES = {
     label: "QABA: Guidelines for ABAT and QASP-S coursework providers",
     url: "https://qababoard.com/guidelines-for-abat-or-qasp-coursework-providers/",
   },
+  qabaQasp: {
+    label: "QABA: QASP-S requirements and procedures",
+    url: "https://qababoard.com/pages/qualified-autism-services-practitioner-supervisor/",
+  },
+  qabaQaspScope: {
+    label: "QABA: QASP-S scope",
+    url: "https://qababoard.com/qasp-s-scope/",
+  },
+  qabaRenewal: {
+    label: "QABA: Renewing your certification",
+    url: "https://qababoard.com/renewal/",
+  },
   qabaQba: {
     label: "QABA: QBA credential",
     url: "https://qababoard.com/pages/qualified-behavior-analyst-credential/",
@@ -60,6 +81,30 @@ export const SOURCES = {
   bacbInternational: {
     label: "BACB: FAQs about the 2023 international changes",
     url: "https://www.bacb.com/faqs-about-the-2023-international-changes/",
+  },
+  uaePqr: {
+    label: "UAE health authorities: Unified Healthcare Professional Qualification Requirements (April 2025), p.117",
+    url: "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+  },
+  dhcrAllied: {
+    label: "Dubai Healthcare City Regulator: Licensure requirements for allied health professionals, sections 4.5 and 4.6",
+    url: "https://www.dhcc.ae/frontend/images/docs/Licensure%20Requirements%20for%20Allied%20Health%20Professionals%20Guidance%20for%20Applicants.pdf",
+  },
+  dcdStandards: {
+    label: "Abu Dhabi Department of Community Development: Standards for Education and Practical Experience (2025), section 9.5",
+    url: "https://www.addcd.gov.ae/-/media/Project/DCD/DCD-v2/Documents/Standards-for-Education--Practical-Experience---V3---EN.PDF",
+  },
+  adekStaff: {
+    label: "ADEK: School Staff Eligibility Policy (version 1.3, September 2024), Table 3",
+    url: "https://www.adek.gov.ae/-/media/Project/TAMM/ADEK/Policies/School-Policies/Governance-and-Operations/ADEK_S_Staff-Eligibility-Policy_EN.pdf",
+  },
+  ncaep: {
+    label: "National Clearinghouse on Autism Evidence and Practice: Evidence-Based Practices for Children, Youth, and Young Adults with Autism (2020)",
+    url: "https://ncaep.fpg.unc.edu/wp-content/uploads/EBP-Report-2020.pdf",
+  },
+  fiske: {
+    label: "Fiske and Delmolino (2012): Use of discontinuous methods of data collection in behavioral intervention, Behavior Analysis in Practice",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592492/",
   },
 } as const;
 
@@ -95,17 +140,17 @@ export const CREDENTIALS: Record<CredentialKey, Credential> = {
     issuer: "IBAO",
     issuerFull: "International Behavior Analysis Organization",
     level: "Technician",
-    eligibility: "Set by IBAO; check its current rules before you register.",
+    eligibility: "A high school diploma or regional equivalent, and IBAO's ethics agreement.",
     coursework:
       "A 40-hour training covering IBAO's seven content areas, from an IBAO-recognised Approved Content Provider. IBAO says this typically takes 2 to 10 weeks.",
     practice:
-      "300 hours of supervised practice, plus supervision-related tasks and activities. IBAO's supervisor requirements list BCBA, IBA and QBA among the credentials accepted for supervising IBT candidates.",
-    exam: "IBAO's online exam.",
+      "300 hours of supervised practice, with 1 hour of supervision for every 30 (10 in all), two Candidate Skills Tests and 4 hours of continuing education. IBAO's supervisor requirements list BCBA, IBA and QBA among the credentials accepted for supervising IBT candidates.",
+    exam: "75 multiple-choice or true/false questions, 2 hours, taken online with virtual proctoring. IBAO's handbook doesn't publish the pass mark.",
     fees: "US$120 to register with IBAO, exam included. Existing behaviour-analysis certificants can apply for the IBT Addition for US$69.",
-    renewal: "Set by IBAO; check its current rules.",
+    renewal: "8 CEUs, at 4 a year, and at least 1 hour of supervision every month. Two calendar months without supervision makes the account dormant, and a dormant IBT can't practise or renew.",
     uae: "Yes. IBAO credentials are international and open to people living in the UAE.",
     nextStep: "IBA, IBAO's analyst-level credential.",
-    sources: ["ibaoIbt", "ibaoIbtRequirements"],
+    sources: ["ibaoIbt", "ibaoIbtHandbook", "ibaoIbtRequirements"],
   },
   abat: {
     key: "abat",

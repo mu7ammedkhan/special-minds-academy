@@ -210,7 +210,7 @@ export const guide: Guide = {
   ],
   sources: ["ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaQba", "bacbInternational", "ibaoIbt", "qabaAbat", "bacbRbt"],
   relatedCourses: ["iba-training", "ibt-training"],
-  relatedGuides: ["iba-requirements", "can-i-become-an-rbt-or-bcba-in-the-uae", "aba-career-path-uae", "ibt-vs-abat-vs-rbt"],
+  relatedGuides: ["iba-requirements", "what-is-qasp-s", "aba-therapist-licence-uae", "can-i-become-an-rbt-or-bcba-in-the-uae"],
   published: "2026-11-12",
   updated: "2026-11-12",
 };

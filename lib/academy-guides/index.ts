@@ -12,6 +12,18 @@ import { guide as canIBecomeAnRbtOrBcbaInTheUae } from "./can-i-become-an-rbt-or
 import { guide as abaCareerPathUae } from "./aba-career-path-uae";
 import { guide as abaTrainingInDubai } from "./aba-training-in-dubai";
 import { guide as shadowTeacherTrainingUae } from "./shadow-teacher-training-uae";
+import { guide as ibtExam } from "./ibt-exam";
+import { guide as ibtSupervisedPracticeHours } from "./ibt-supervised-practice-hours";
+import { guide as ibtTrainingSyllabus } from "./ibt-training-syllabus";
+import { guide as whatIsQaspS } from "./what-is-qasp-s";
+import { guide as abaTherapistLicenceUae } from "./aba-therapist-licence-uae";
+import { guide as shadowTeacherQualificationsUae } from "./shadow-teacher-qualifications-uae";
+import { guide as abaTherapistInterviewQuestions } from "./aba-therapist-interview-questions";
+import { guide as functionsOfBehaviour } from "./functions-of-behaviour";
+import { guide as reinforcementInAba } from "./reinforcement-in-aba";
+import { guide as promptingAndPromptFading } from "./prompting-and-prompt-fading";
+import { guide as discreteTrialTraining } from "./discrete-trial-training";
+import { guide as abaDataCollectionMethods } from "./aba-data-collection-methods";
 
 export { GUIDE_CATEGORIES };
 export type { Guide, GuideCategory };
@@ -21,15 +33,27 @@ export const GUIDES: Guide[] = [
   whatIsIbt,
   howToBecomeAnIbtInTheUae,
   ibtRequirements,
+  ibtTrainingSyllabus,
+  ibtSupervisedPracticeHours,
+  ibtExam,
   ibtVsAbatVsRbt,
   whatIsAbat,
   abatRequirements,
   ibaRequirements,
   ibaVsBcbaVsQba,
+  whatIsQaspS,
   canIBecomeAnRbtOrBcbaInTheUae,
   abaCareerPathUae,
   abaTrainingInDubai,
   shadowTeacherTrainingUae,
+  shadowTeacherQualificationsUae,
+  abaTherapistLicenceUae,
+  abaTherapistInterviewQuestions,
+  functionsOfBehaviour,
+  reinforcementInAba,
+  promptingAndPromptFading,
+  discreteTrialTraining,
+  abaDataCollectionMethods,
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);

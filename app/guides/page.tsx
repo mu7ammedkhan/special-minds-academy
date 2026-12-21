@@ -7,9 +7,9 @@ import { ACADEMY } from "@/lib/academy";
 import { GUIDE_CATEGORIES, GUIDES, guidesIn, readingMinutes } from "@/lib/academy-guides";
 
 export const metadata: Metadata = {
-  title: "Guides to IBT, ABAT, IBA and ABA Careers in the UAE",
+  title: "ABA Guides: IBT, ABAT, IBA, Careers and Skills in the UAE",
   description:
-    "Plain-English guides to the IBT, ABAT, RBT, IBA, QBA and BCBA credentials for people in the UAE: requirements, fees, comparisons and how to choose a course.",
+    "Plain-English guides for ABA careers in the UAE: IBT, ABAT, IBA and QBA requirements, exams, licensing, LSA qualifications and core ABA skills.",
   keywords: ["IBT guide", "ABAT guide", "IBA requirements", "ABA certification UAE", "behaviour therapist credentials Dubai"],
   alternates: { canonical: "/guides" },
   openGraph: { url: "/guides", title: `Guides | ${ACADEMY.name}` },
@@ -18,8 +18,9 @@ export const metadata: Metadata = {
 const INTRO: Record<(typeof GUIDE_CATEGORIES)[number], string> = {
   IBT: "IBAO's International Behavior Therapist: what it is, what it takes and how it compares.",
   ABAT: "QABA's Applied Behavior Analysis Technician, requirement by requirement.",
-  "Analyst level": "IBA, QBA and BCBA: the credentials for people who design programmes and supervise.",
-  "Careers and training": "Working in ABA in the UAE, and choosing the training that gets you there.",
+  "Analyst level": "QASP-S, IBA, QBA and BCBA: the credentials for people who supervise and design programmes.",
+  "Careers and training": "Working in ABA and inclusion in the UAE: qualifications, licensing, interviews and choosing training.",
+  "ABA skills": "The techniques you'll use every day, explained for people learning the work.",
 };
 
 const collection = {
@@ -45,8 +46,8 @@ export default function GuidesPage() {
             IBT, ABAT and IBA, <span className="accent">explained plainly.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
-            What each credential is, what it takes, what it costs and how to choose — written for people training and working in
-            the UAE, with every requirement taken from the issuing board&apos;s own pages.
+            What each credential takes, what it costs, how to work here and the skills you&apos;ll use — written for people
+            training and working in the UAE, with every requirement taken from the official source.
           </p>
         </div>
       </DarkBand>

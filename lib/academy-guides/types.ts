@@ -17,7 +17,8 @@ import type { SourceKey } from "@/lib/academy-facts";
 //   faqs       the follow-up questions people actually type, answered in
 //              2–4 sentences each. Rendered as FAQPage structured data.
 //   sources    keys into SOURCES (lib/academy-facts.ts). Every figure in the
-//              guide must come from CREDENTIALS or IBT_CONTENT_AREAS there.
+//              guide must come from CREDENTIALS or IBT_CONTENT_AREAS there, or
+//              from the source it names.
 //
 // Text is plain prose. The one markup allowed is a link, written
 // [label](/path) for academy pages or [label](https://...) for outside ones.
@@ -37,7 +38,7 @@ export type GuideSection = {
   blocks: GuideBlock[];
 };
 
-export const GUIDE_CATEGORIES = ["IBT", "ABAT", "Analyst level", "Careers and training"] as const;
+export const GUIDE_CATEGORIES = ["IBT", "ABAT", "Analyst level", "Careers and training", "ABA skills"] as const;
 export type GuideCategory = (typeof GUIDE_CATEGORIES)[number];
 
 export type Guide = {
@@ -56,6 +57,8 @@ export type Guide = {
   sections: GuideSection[];
   faqs: FaqItem[];
   sources: SourceKey[];
+  /** When this guide's sources were read, e.g. "December 2026". Defaults to FACTS_CHECKED_LABEL. */
+  checked?: string;
   relatedCourses: CourseSlug[];
   /** Slugs of other guides. */
   relatedGuides: string[];

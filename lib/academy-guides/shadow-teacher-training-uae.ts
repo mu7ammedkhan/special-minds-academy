@@ -143,7 +143,7 @@ export const guide: Guide = {
             },
             {
               title: "Find out what employers want",
-              body: "Ask the schools, nurseries or agencies you'd like to join which qualifications, checks and documents they ask for. If a role needs a regulator's approval, the employer can tell you what that involves.",
+              body: "Start with [the qualifications schools ask for](/guides/shadow-teacher-qualifications-uae), then ask the schools, nurseries or agencies you'd like to join which qualifications, checks and documents they ask for. If a role needs a regulator's approval, the employer can tell you what that involves.",
             },
             {
               title: "Build experience with children",
@@ -175,7 +175,7 @@ export const guide: Guide = {
   faqs: [
     {
       q: "Do I need a degree to become a shadow teacher in the UAE?",
-      a: "Ask the school or agency you want to work for what it requires before you apply. Our LSA course is designed for people starting out as well as those already in the role, and IBAO sets the eligibility rules for IBT, so check them before you register.",
+      a: "Not everywhere. ADEK's policy for Abu Dhabi private schools doesn't ask for one, and Dubai schools set their own terms, so check the advert. The IBT asks for a high school diploma or regional equivalent.",
     },
     {
       q: "How long does shadow teacher training take?",
@@ -198,9 +198,10 @@ export const guide: Guide = {
       a: "No course can guarantee one. Special Minds places LSAs and shadow teachers in UAE schools and homes and looks at course graduates first, but placement depends on the role and is never guaranteed.",
     },
   ],
-  sources: ["ibaoIbt", "ibaoIbtRequirements", "ibaoIbaRequirements"],
+  sources: ["ibaoIbt", "ibaoIbtHandbook", "adekStaff", "ibaoIbtRequirements", "ibaoIbaRequirements"],
+  checked: "December 2026",
   relatedCourses: ["lsa-course", "ibt-training"],
-  relatedGuides: ["what-is-ibt", "how-to-become-an-ibt-in-the-uae", "aba-career-path-uae", "aba-training-in-dubai"],
+  relatedGuides: ["shadow-teacher-qualifications-uae", "aba-therapist-interview-questions", "prompting-and-prompt-fading", "functions-of-behaviour"],
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-21",
 };

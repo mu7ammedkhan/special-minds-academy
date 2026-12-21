@@ -22,9 +22,9 @@ export const guide: Guide = {
     "IBT supervisor UAE",
   ],
   answer:
-    "To become an IBT (International Behavior Therapist) in the UAE, complete 40 hours of coursework with a provider recognised by IBAO, the International Behavior Analysis Organization, then 300 hours of supervised practice under a supervisor who meets its requirements. Register with IBAO (US$120, exam included) and pass its online exam; IBAO then issues the credential. How long it takes depends mostly on your weekly supervised hours.",
+    "To become an IBT (International Behavior Therapist) in the UAE, register with IBAO, the International Behavior Analysis Organization (US$120, exam included), complete 40 hours of coursework, and log 300 hours of supervised practice under a supervisor who meets its requirements. Then pass its online exam, and IBAO issues the credential. Register first: practice hours only count once your supervision agreement is signed. How long it takes depends mostly on your weekly supervised hours.",
   keyFacts: [
-    { label: "The route", value: "40-hour coursework → 300 hours of supervised practice → IBAO registration and online exam" },
+    { label: "The route", value: "Register with IBAO → 40-hour coursework and 300 supervised hours, which can overlap → online exam" },
     { label: "Coursework time", value: "Typically 2 to 10 weeks, IBAO says" },
     { label: "Supervisor", value: "Must meet IBAO's requirements; BCBA, IBA and QBA are among the credentials accepted" },
     { label: "Fee to IBAO", value: "US$120, exam included" },
@@ -38,34 +38,38 @@ export const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "Check IBAO's rules, choose a coursework provider, complete the 40 hours, log 300 hours of supervised practice, then register with IBAO and pass its online exam. Every step can be done from Dubai, Abu Dhabi or anywhere else in the UAE. IBAO, the International Behavior Analysis Organization, sets the requirements and issues the credential; providers and supervisors help you meet them.",
+          text: "Check IBAO's rules, choose a coursework provider, register with IBAO, sign a supervision agreement, complete the 40 hours and 300 hours of supervised practice, then pass the online exam. The coursework and the practice can overlap. Every step can be done from Dubai, Abu Dhabi or anywhere else in the UAE. IBAO, the International Behavior Analysis Organization, sets the requirements and issues the credential; providers and supervisors help you meet them.",
         },
         {
           type: "steps",
           items: [
             {
               title: "Check IBAO's current rules",
-              body: "Read IBAO's [International Behavior Therapist page](https://theibao.com/international-behavior-therapist) before you spend anything. IBAO sets who is eligible, and boards revise their rules.",
+              body: "Read IBAO's [International Behavior Therapist page](https://theibao.com/international-behavior-therapist) and its [IBT Handbook](https://theibao.com/documents/ibt-handbook?language=English) before you spend anything. You need a high school diploma or regional equivalent.",
             },
             {
               title: "Choose a coursework provider",
               body: "IBAO's requirements ask for the 40-hour training to come from an Approved Content Provider it recognises. Ask the provider, confirm with IBAO, and only then pay. More questions worth asking are in the next section.",
             },
             {
+              title: "Register with IBAO",
+              body: "Create your account, sign the ethics agreement and pay the US$120 registration, which includes the exam. Do this before you count any practice hours.",
+            },
+            {
+              title: "Find a supervisor and sign the agreement",
+              body: "Request your supervisor in your IBAO account. Once you've both signed the Supervision Agreement, your hours start to count. Hours worked before then don't.",
+            },
+            {
               title: "Complete the 40 hours",
               body: "The training covers IBAO's seven content areas, from disabilities and behavioural basics to data collection and professionalism. IBAO puts the typical length at 2 to 10 weeks. Keep your certificate of completion.",
             },
             {
-              title: "Arrange supervision and log 300 hours",
-              body: "Find a supervisor who meets IBAO's requirements and agree how your hours will be recorded before you start. You need 300 hours of supervised practice, plus the supervision-related tasks and activities IBAO lists.",
-            },
-            {
-              title: "Register with IBAO",
-              body: "Registration costs US$120 and includes the exam. IBAO decides when you can register and what to send with your application, so follow its current process.",
+              title: "Log 300 hours of supervised practice",
+              body: "You can start before the coursework is finished. You need 1 hour of supervision for every 30 hours worked, two Candidate Skills Tests and 4 hours of continuing education. [How the 300 hours work](/guides/ibt-supervised-practice-hours) has the detail.",
             },
             {
               title: "Pass the exam and receive the credential",
-              body: "IBAO's exam is taken online. Once you've passed and met its other requirements, IBAO issues the IBT credential; your training provider doesn't.",
+              body: "[The exam](/guides/ibt-exam) is 75 questions in 2 hours, taken online, and it opens once everything else is done. IBAO issues the credential; your training provider doesn't.",
             },
           ],
         },
@@ -107,7 +111,7 @@ export const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "Find a supervisor who meets IBAO's requirements, agree up front how your hours will be recorded, and log every session as you go. Start early: at 300 hours, the supervised practice is 7.5 times the length of the coursework (300 ÷ 40). IBAO's requirements list BCBA (Board Certified Behavior Analyst), IBA (International Behavior Analyst) and QBA (Qualified Behavior Analyst) among the credentials accepted for supervisors.",
+          text: "Find a supervisor who meets IBAO's requirements, sign IBAO's Supervision Agreement with them, and log every session as you go. Hours before the agreement don't count, so start early: at 300 hours, the supervised practice is 7.5 times the length of the coursework (300 ÷ 40). IBAO's requirements list BCBA (Board Certified Behavior Analyst), IBA (International Behavior Analyst) and QBA (Qualified Behavior Analyst) among the credentials accepted for supervisors.",
         },
         {
           type: "list",
@@ -119,7 +123,7 @@ export const guide: Guide = {
         },
         {
           type: "p",
-          text: "Before your first logged hour, agree with your supervisor which of your work counts, how each session is recorded and confirmed, how often you'll meet, and what it costs. Ask how the supervision-related tasks and activities in IBAO's requirements fit in, too. Then keep a dated record of each session, in the format IBAO and your supervisor ask for, rather than rebuilding months of hours from memory at the end.",
+          text: "Before your first logged hour, agree with your supervisor which of your work counts, how often you'll meet, and what it costs. All the supervision can be online. IBAO needs a Supervision Documentation Form for every hour of it, so fill each one in through your IBAO account at the time, rather than rebuilding months of hours from memory at the end.",
         },
       ],
     },
@@ -144,7 +148,7 @@ export const guide: Guide = {
         },
         {
           type: "p",
-          text: "Done one after the other, the coursework and practice take between 12 weeks (2 weeks of coursework plus 10 weeks at 30 hours a week) and 40 weeks (10 weeks plus 30 weeks at 10 hours a week), which is where the 3 to 9 months comes from. How much of your working week counts as supervised practice is for IBAO's rules and your supervisor to settle, so agree it before you plan around a number.",
+          text: "IBAO lets the two overlap, which shortens it. Done one after the other, the coursework and practice take between 12 weeks (2 weeks of coursework plus 10 weeks at 30 hours a week) and 40 weeks (10 weeks plus 30 weeks at 10 hours a week), which is where the 3 to 9 months comes from. How much of your working week counts as supervised practice is for IBAO's rules and your supervisor to settle, so agree it before you plan around a number.",
         },
       ],
     },
@@ -186,7 +190,7 @@ export const guide: Guide = {
             "Schools: as a shadow teacher or learning support assistant (LSA), supporting a child through lessons, breaks and routines alongside the class teacher.",
             "Nurseries: early-years support, where play, routines and early communication make up much of the programme.",
             "Homes: sessions built around the family's day, with parents closely involved.",
-            "Therapy centres: structured sessions as part of a clinical team.",
+            "Therapy centres: structured sessions as part of a wider therapy team.",
           ],
         },
         {
@@ -215,7 +219,7 @@ export const guide: Guide = {
     },
     {
       q: "What is the IBT exam like?",
-      a: "It's IBAO's own exam, taken online. The IBAO pages we checked in November 2026 don't give its format, length or pass mark, so ask IBAO for those when you register. Coursework that covers all seven content areas well, put to use in your supervised hours, is the best preparation.",
+      a: "It's IBAO's own exam, taken online. It has 75 multiple-choice or true/false questions, a 2-hour limit and online proctoring. IBAO's handbook doesn't give a pass mark. Coursework that covers all seven content areas well, put to use in your supervised hours, is the best preparation.",
     },
     {
       q: "I already hold a behaviour-analysis certification. Do I need the full route?",
@@ -226,9 +230,10 @@ export const guide: Guide = {
       a: "IBAO says the training typically takes 2 to 10 weeks. Ours runs live or recorded, at your own pace: at 10 hours a week, the 40 hours take 4 weeks; at 5 hours a week, 8 weeks.",
     },
   ],
-  sources: ["ibaoIbt", "ibaoIbtRequirements"],
+  sources: ["ibaoIbt", "ibaoIbtHandbook", "ibaoIbtRequirements"],
+  checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["ibt-requirements", "what-is-ibt", "ibt-vs-abat-vs-rbt", "aba-career-path-uae"],
+  relatedGuides: ["ibt-supervised-practice-hours", "ibt-exam", "ibt-requirements", "ibt-vs-abat-vs-rbt"],
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-21",
 };
