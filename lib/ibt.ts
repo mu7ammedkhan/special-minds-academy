@@ -133,11 +133,11 @@ export const IBT_DIRECTOR = {
 };
 
 // A real, already-published quote from Special Minds' specialist network
-// (lib/audiences.ts practitioners.proofQuote) — reused as-is, not written
-// for this page. That source gives role and location but no name, so none
+// (lib/audiences.ts practitioners.proofQuote) — shortened at the
+// ellipsis, never reworded: a quote belongs to the person who said it. That source gives role and location but no name, so none
 // is invented here either.
 export const IBT_TESTIMONIAL = {
-  quote: "It's the first agency where I felt like someone had my back professionally, not just administratively.",
+  quote: "It's the first agency where I felt like someone had my back…",
   context: "LSA, Abu Dhabi",
 };
 

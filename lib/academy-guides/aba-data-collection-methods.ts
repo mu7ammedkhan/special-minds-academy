@@ -6,7 +6,7 @@ import type { Guide } from "./types";
 
 export const guide: Guide = {
   slug: "aba-data-collection-methods",
-  category: "ABA skills",
+  category: "Behaviour, data and practice",
   title: "ABA data collection: which method to use, with worked examples",
   metaTitle: "ABA Data Collection Methods, With Worked Examples",
   description:
@@ -125,7 +125,7 @@ export const guide: Guide = {
   sources: ["fiske", "ibaoIbtHandbook"],
   checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["functions-of-behaviour", "ibt-exam", "discrete-trial-training", "ibt-training-syllabus"],
+  relatedGuides: ["aba-graphs", "aba-session-notes", "functions-of-behaviour", "ibt-exam"],
   published: "2026-12-21",
   updated: "2026-12-21",
 };

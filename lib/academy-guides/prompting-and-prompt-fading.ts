@@ -5,7 +5,7 @@ import type { Guide } from "./types";
 
 export const guide: Guide = {
   slug: "prompting-and-prompt-fading",
-  category: "ABA skills",
+  category: "Teaching skills",
   title: "Prompting and prompt fading: how to help without creating dependence",
   metaTitle: "Prompting and Prompt Fading in ABA: A Practical Guide",
   description:
@@ -113,7 +113,7 @@ export const guide: Guide = {
   sources: ["ncaep", "ibaoIbtHandbook"],
   checked: "December 2026",
   relatedCourses: ["ibt-training", "lsa-course"],
-  relatedGuides: ["discrete-trial-training", "reinforcement-in-aba", "shadow-teacher-training-uae", "functions-of-behaviour"],
+  relatedGuides: ["task-analysis-and-chaining", "modelling-and-video-modelling", "discrete-trial-training", "shadow-teacher-training-uae"],
   published: "2026-12-21",
   updated: "2026-12-21",
 };

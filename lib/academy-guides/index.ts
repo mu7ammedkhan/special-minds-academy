@@ -24,6 +24,26 @@ import { guide as reinforcementInAba } from "./reinforcement-in-aba";
 import { guide as promptingAndPromptFading } from "./prompting-and-prompt-fading";
 import { guide as discreteTrialTraining } from "./discrete-trial-training";
 import { guide as abaDataCollectionMethods } from "./aba-data-collection-methods";
+import { guide as taskAnalysisAndChaining } from "./task-analysis-and-chaining";
+import { guide as shapingInAba } from "./shaping-in-aba";
+import { guide as tokenEconomy } from "./token-economy";
+import { guide as verbalOperants } from "./verbal-operants";
+import { guide as naturalEnvironmentTeaching } from "./natural-environment-teaching";
+import { guide as generalisationAndMaintenance } from "./generalisation-and-maintenance";
+import { guide as modellingAndVideoModelling } from "./modelling-and-video-modelling";
+import { guide as visualSupports } from "./visual-supports";
+import { guide as pairingAndRapport } from "./pairing-and-rapport";
+import { guide as preferenceAssessments } from "./preference-assessments";
+import { guide as functionalBehaviourAssessment } from "./functional-behaviour-assessment";
+import { guide as functionalCommunicationTraining } from "./functional-communication-training";
+import { guide as antecedentStrategies } from "./antecedent-strategies";
+import { guide as extinctionAndExtinctionBursts } from "./extinction-and-extinction-bursts";
+import { guide as motivatingOperations } from "./motivating-operations";
+import { guide as behaviourInterventionPlan } from "./behaviour-intervention-plan";
+import { guide as vbMappAbllsAfls } from "./vb-mapp-ablls-afls";
+import { guide as abaGraphs } from "./aba-graphs";
+import { guide as abaSessionNotes } from "./aba-session-notes";
+import { guide as abaEthicsForTherapists } from "./aba-ethics-for-therapists";
 
 export { GUIDE_CATEGORIES };
 export type { Guide, GuideCategory };
@@ -53,7 +73,27 @@ export const GUIDES: Guide[] = [
   reinforcementInAba,
   promptingAndPromptFading,
   discreteTrialTraining,
+  taskAnalysisAndChaining,
+  shapingInAba,
+  tokenEconomy,
+  verbalOperants,
+  naturalEnvironmentTeaching,
+  generalisationAndMaintenance,
+  modellingAndVideoModelling,
+  visualSupports,
+  pairingAndRapport,
+  preferenceAssessments,
   abaDataCollectionMethods,
+  functionalBehaviourAssessment,
+  functionalCommunicationTraining,
+  antecedentStrategies,
+  extinctionAndExtinctionBursts,
+  motivatingOperations,
+  behaviourInterventionPlan,
+  vbMappAbllsAfls,
+  abaGraphs,
+  abaSessionNotes,
+  abaEthicsForTherapists,
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);

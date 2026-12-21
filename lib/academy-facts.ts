@@ -102,6 +102,22 @@ export const SOURCES = {
     label: "National Clearinghouse on Autism Evidence and Practice: Evidence-Based Practices for Children, Youth, and Young Adults with Autism (2020)",
     url: "https://ncaep.fpg.unc.edu/wp-content/uploads/EBP-Report-2020.pdf",
   },
+  ibaoEthics: {
+    label: "IBAO: Ethical Guidelines (version 7)",
+    url: "https://theibao.com/documents/ethical-guidelines?language=English",
+  },
+  lermanIwata: {
+    label: "Lerman and Iwata (1995): Prevalence of the extinction burst and its attenuation during treatment, Journal of Applied Behavior Analysis",
+    url: "https://pubmed.ncbi.nlm.nih.gov/16795857/",
+  },
+  spads: {
+    label: "Lill, Shriver and Allen (2021): Stimulus Preference Assessment Decision-Making System, Behavior Analysis in Practice",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8586311/",
+  },
+  assessmentSheet: {
+    label: "Project ACCESS, Missouri State University: Autism assessment overview fact sheet",
+    url: "https://autismtraining.missouristate.edu/factsheets/Autism_Assessment_Overview_Fact_Sheet.pdf",
+  },
   fiske: {
     label: "Fiske and Delmolino (2012): Use of discontinuous methods of data collection in behavioral intervention, Behavior Analysis in Practice",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592492/",

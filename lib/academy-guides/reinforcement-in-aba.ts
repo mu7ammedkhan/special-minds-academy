@@ -5,7 +5,7 @@ import type { Guide } from "./types";
 
 export const guide: Guide = {
   slug: "reinforcement-in-aba",
-  category: "ABA skills",
+  category: "Teaching skills",
   title: "Reinforcement in ABA: positive, negative and the schedules you'll use",
   metaTitle: "Reinforcement in ABA: Positive, Negative, Schedules",
   description:
@@ -123,7 +123,7 @@ export const guide: Guide = {
   sources: ["ncaep", "ibaoIbtHandbook"],
   checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["functions-of-behaviour", "prompting-and-prompt-fading", "discrete-trial-training", "ibt-exam"],
+  relatedGuides: ["preference-assessments", "token-economy", "functions-of-behaviour", "shaping-in-aba"],
   published: "2026-12-21",
   updated: "2026-12-21",
 };

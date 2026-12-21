@@ -6,7 +6,7 @@ import type { Guide } from "./types";
 
 export const guide: Guide = {
   slug: "functions-of-behaviour",
-  category: "ABA skills",
+  category: "Behaviour, data and practice",
   title: "The four functions of behaviour, with examples from the classroom",
   metaTitle: "The Four Functions of Behaviour, With Examples",
   description:
@@ -106,7 +106,7 @@ export const guide: Guide = {
   sources: ["ibaoIbtHandbook", "ncaep"],
   checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["reinforcement-in-aba", "aba-data-collection-methods", "prompting-and-prompt-fading", "ibt-training-syllabus"],
+  relatedGuides: ["functional-behaviour-assessment", "functional-communication-training", "antecedent-strategies", "reinforcement-in-aba"],
   published: "2026-12-21",
   updated: "2026-12-21",
 };
