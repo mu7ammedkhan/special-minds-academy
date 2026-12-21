@@ -229,7 +229,7 @@ export const guide: Guide = {
   ],
   sources: ["qabaAbat", "qabaProviders"],
   relatedCourses: ["abat-training", "ibt-training"],
-  relatedGuides: ["what-is-abat", "ibt-requirements", "ibt-vs-abat-vs-rbt"],
+  relatedGuides: ["abat-exam", "what-is-abat", "ibt-requirements", "ibt-vs-abat-vs-rbt"],
   published: "2026-11-12",
   updated: "2026-11-12",
 };

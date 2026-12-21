@@ -122,7 +122,7 @@ export const guide: Guide = {
   sources: ["ibaoIbtHandbook"],
   checked: "December 2026",
   relatedCourses: ["ibt-training", "lsa-course"],
-  relatedGuides: ["shadow-teacher-qualifications-uae", "aba-therapist-licence-uae", "functions-of-behaviour", "aba-career-path-uae"],
+  relatedGuides: ["aba-therapist-and-lsa-cv", "aba-job-offer-uae-checklist", "aba-therapist-licence-uae", "functions-of-behaviour"],
   published: "2026-12-21",
   updated: "2026-12-21",
 };

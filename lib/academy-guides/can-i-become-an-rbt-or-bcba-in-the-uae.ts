@@ -187,7 +187,7 @@ export const guide: Guide = {
   ],
   sources: ["bacbInternational", "bacbRbt", "ibaoIbt", "ibaoIbtRequirements", "qabaAbat", "ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaQba"],
   relatedCourses: ["ibt-training", "abat-training", "iba-training"],
-  relatedGuides: ["ibt-vs-abat-vs-rbt", "iba-vs-bcba-vs-qba", "aba-career-path-uae", "what-is-abat"],
+  relatedGuides: ["moving-to-the-uae-with-an-rbt-or-bcba", "ibt-vs-abat-vs-rbt", "iba-vs-bcba-vs-qba", "aba-career-path-uae", "what-is-abat"],
   published: "2026-11-12",
   updated: "2026-11-12",
 };

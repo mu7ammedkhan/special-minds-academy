@@ -224,7 +224,7 @@ export const guide: Guide = {
   sources: ["ibaoIbt", "ibaoIbtHandbook", "ibaoIbtRequirements", "ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaQba", "bacbInternational"],
   checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["ibt-supervised-practice-hours", "ibt-exam", "how-to-become-an-ibt-in-the-uae", "ibt-training-syllabus"],
+  relatedGuides: ["ibt-supervised-practice-hours", "ibt-exam", "keep-ibt-or-abat-active", "how-to-become-an-ibt-in-the-uae", "ibt-training-syllabus"],
   published: "2026-11-12",
   updated: "2026-12-21",
 };
