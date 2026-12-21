@@ -519,7 +519,7 @@ export const ACADEMY_FAQS: FaqItem[] = [
   },
   {
     q: "Is Special Minds Academy part of Special Minds?",
-    a: "Yes. It's the training arm of Special Minds, which places LSAs, shadow teachers and therapists in UAE schools and homes under clinical supervision.",
+    a: "Yes. It's the training arm of Special Minds, which places LSAs, shadow teachers and therapists in UAE schools and homes under professional supervision.",
   },
   {
     q: "Are the courses online?",

@@ -1,7 +1,7 @@
 import type { Guide } from "./types";
 
-// The reference page: each IBT requirement as IBAO states it, what IBAO's
-// pages leave unstated, and a checklist. Every figure is from CREDENTIALS and
+// The reference page: each IBT requirement as IBAO's current handbook (version
+// 5) states it, and a checklist. Every figure is from CREDENTIALS and
 // IBT_CONTENT_AREAS (lib/academy-facts.ts), apart from our own coursework fee
 // and hours. The content-area descriptions are plain summaries, not IBAO's text.
 
@@ -11,7 +11,7 @@ export const guide: Guide = {
   title: "IBT requirements in 2026: coursework, supervised practice, exam and fee",
   metaTitle: "IBT Requirements 2026: Coursework, Hours, Exam, Fee",
   description:
-    "IBAO's IBT requirements, checked November 2026: 40-hour training, its seven content areas, 300 supervised hours, who can supervise, the exam and US$120 fee.",
+    "IBAO's IBT requirements, checked December 2026: 40-hour training, 300 supervised hours, who can supervise, the 75-question exam, renewal and US$120 fee.",
   keywords: [
     "IBT requirements",
     "IBAO IBT requirements 2026",
@@ -23,14 +23,14 @@ export const guide: Guide = {
     "IBT requirements UAE",
   ],
   answer:
-    "For the IBT (International Behavior Therapist), IBAO, the International Behavior Analysis Organization, asks for a 40-hour training covering its seven content areas, from an Approved Content Provider it recognises; 300 hours of supervised practice, plus supervision-related tasks and activities; and its online exam. Registration costs US$120, exam included. People already holding a behaviour-analysis certification can apply for the IBT Addition, US$69. IBAO also sets eligibility and renewal.",
+    "For the IBT (International Behavior Therapist), IBAO, the International Behavior Analysis Organization, asks for a 40-hour training covering its seven content areas, from an Approved Content Provider it recognises; 300 hours of supervised practice with 10 hours of supervision; two skills tests; 4 hours of continuing education; and a 75-question online exam. You need a high school diploma or equivalent. Registration costs US$120, exam included.",
   keyFacts: [
     { label: "Coursework", value: "40 hours across IBAO's seven content areas, from an IBAO-recognised Approved Content Provider" },
-    { label: "Supervised practice", value: "300 hours, plus supervision-related tasks and activities" },
+    { label: "Supervised practice", value: "300 hours, with 10 hours of supervision, 2 skills tests and 4 hours of continuing education" },
     { label: "Supervisor", value: "Must meet IBAO's requirements; BCBA, IBA and QBA are among the accepted credentials" },
-    { label: "Exam", value: "IBAO's online exam" },
+    { label: "Exam", value: "75 questions, 2 hours, online with virtual proctoring" },
     { label: "Fees", value: "US$120 to register, exam included · IBT Addition: US$69" },
-    { label: "Checked", value: "November 2026, against IBAO's IBT page and IBT Requirements (2021, v100)" },
+    { label: "Checked", value: "December 2026, against IBAO's IBT page and IBT Handbook (version 5)" },
   ],
   sections: [
     {
@@ -39,26 +39,28 @@ export const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "IBAO, the International Behavior Analysis Organization, asks IBT candidates to complete a 40-hour training, log 300 hours of supervised practice and pass its online exam. Its credentials are international and open to people living in the UAE, so these are the requirements you work to here. The table sums up each one from IBAO's own pages, checked in November 2026.",
+          text: "IBAO, the International Behavior Analysis Organization, asks IBT candidates to complete a 40-hour training, log 300 hours of supervised practice and pass its online exam. Its credentials are international and open to people living in the UAE, so these are the requirements you work to here. The table sums up each one from IBAO's own pages, checked in December 2026.",
         },
         {
           type: "table",
           caption: "IBAO's IBT requirements at a glance",
           head: ["Requirement", "What IBAO asks for"],
           rows: [
-            ["Eligibility", "Set by IBAO; check its current rules before you register"],
+            ["Eligibility", "High school diploma or regional equivalent, and a signed ethics agreement"],
             ["Coursework", "A 40-hour training covering seven content areas, from an IBAO-recognised Approved Content Provider"],
-            ["Supervised practice", "300 hours, plus supervision-related tasks and activities"],
+            ["Supervised practice", "300 hours, with 1 hour of supervision for every 30"],
+            ["Skills tests", "Two Candidate Skills Tests, on different skills, at 80% accuracy or better"],
+            ["Continuing education", "4 hours before you qualify: 1 ethics, 1 cultural diversity, 2 ABA topics"],
             ["Supervisor", "Must meet IBAO's supervisor requirements; accepted credentials include BCBA, IBA and QBA"],
-            ["Exam", "IBAO's online exam"],
+            ["Exam", "75 multiple-choice or true/false questions, 2 hours, proctored online"],
             ["Fee", "US$120 to register, exam included"],
             ["Already certified", "The IBT Addition, US$69, for people who already hold a behaviour-analysis certification"],
-            ["Renewal", "Set by IBAO; check its current rules"],
+            ["Staying certified", "8 hours of continuing education, at 4 a year, and at least 1 hour of supervision a month"],
           ],
         },
         {
           type: "p",
-          text: "The sources are IBAO's International Behavior Therapist page and its [IBT Requirements document](https://theibao.com/docs/IBT-Requirements-v100.pdf) (2021, v100). New to the credential? Start with [what an IBT is and does](/guides/what-is-ibt).",
+          text: "The sources are IBAO's International Behavior Therapist page and its [IBT Handbook](https://theibao.com/documents/ibt-handbook?language=English) (version 5), which is newer than the 2021 requirements PDF still online. New to the credential? Start with [what an IBT is and does](/guides/what-is-ibt).",
         },
       ],
     },
@@ -96,7 +98,7 @@ export const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "IBAO asks for 300 hours of supervised practice, plus supervision-related tasks and activities, overseen by a supervisor who meets its requirements. Those supervisor requirements name BCBA, IBA and QBA among the credentials IBAO accepts.",
+          text: "IBAO asks for 300 hours of supervised practice, with an hour of supervision in every 30, from a supervisor who meets its requirements. The hours only count once you've registered and both signed the Supervision Agreement. BCBA, IBA and QBA are among the credentials accepted.",
         },
         {
           type: "table",
@@ -110,7 +112,7 @@ export const guide: Guide = {
         },
         {
           type: "p",
-          text: "Hours count only if they meet IBAO's rules, so settle the detail with your supervisor before you start: which activities count, how sessions are recorded, and how the supervision-related tasks fit in. IBAO's requirements document is the reference for all of it, including the full criteria a supervisor must meet.",
+          text: "All ten supervision hours can be online, and up to five can be in a group of five or fewer. [How the 300 hours work](/guides/ibt-supervised-practice-hours) covers who else can supervise, the forms and how long it takes.",
         },
       ],
     },
@@ -120,7 +122,7 @@ export const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "The exam is IBAO's own and is taken online. Registering with IBAO costs US$120, and the exam is included in that fee.",
+          text: "It's 75 multiple-choice or true/false questions in 2 hours, taken online with virtual proctoring. Registering with IBAO costs US$120, and the exam is included. [The IBT exam guide](/guides/ibt-exam) covers what's in it and how to prepare.",
         },
         {
           type: "p",
@@ -143,24 +145,24 @@ export const guide: Guide = {
       ],
     },
     {
-      id: "check-with-ibao",
-      heading: "Which IBT rules should you check directly with IBAO?",
+      id: "renewal",
+      heading: "What do you have to do to stay an IBT?",
       blocks: [
         {
           type: "p",
-          text: "Three things: the exam's format, length and pass mark; eligibility, including any education requirement; and renewal. The IBAO pages we checked in November 2026 don't set these out, so we don't state them here, and you should get them from IBAO itself.",
+          text: "Keep learning and stay supervised. IBAO asks for 8 hours of continuing education, at 4 a year, and at least 1 hour of supervision every month for as long as you practise.",
         },
         {
           type: "list",
           items: [
-            "Exam details. IBAO runs the exam online, but its format, length and pass mark aren't on the pages we read. Ask IBAO when you register.",
-            "Eligibility. IBAO sets who can apply, and the pages we read state no education requirement for IBT. The next level differs: IBAO's [IBA requirements](/guides/iba-requirements) start at a bachelor's degree, or the regional equivalent of two years of post-secondary study.",
-            "Renewal. Whether the IBT has to be renewed, how often and on what conditions is IBAO's to say.",
+            "Continuing education: 2 hours of ethics, 2 of cultural diversity and awareness, and 4 on ABA topics.",
+            "Supervision: 1 hour a month is the minimum. IBAO recommends an hour for every 4 to 5 hours of practice when you're new, learning a skill or taking on a new learner.",
+            "Dormancy: two calendar months without supervision, or without a registered supervisor, makes your account dormant. You can't provide ABA services or renew until it's put right.",
           ],
         },
         {
           type: "p",
-          text: "If anyone quotes you a pass mark, a minimum age or a renewal cycle for the IBT, ask where it comes from, and check it with IBAO before you act on it.",
+          text: "One thing IBAO's handbook doesn't give is the exam's pass mark, and it doesn't state a minimum age either. If anyone quotes you one, ask where it comes from.",
         },
       ],
     },
@@ -176,13 +178,14 @@ export const guide: Guide = {
           type: "list",
           ordered: true,
           items: [
-            "Read IBAO's current IBT page and requirements document, including the eligibility rules.",
+            "Read IBAO's current IBT page and handbook, and check you have a high school diploma or equivalent.",
             "Confirm with IBAO that your coursework provider is an Approved Content Provider it recognises.",
+            "Register with IBAO (US$120, exam included) and sign the ethics agreement.",
+            "Sign the Supervision Agreement with a supervisor who meets IBAO's requirements, before you count any hours.",
             "Complete the 40-hour training across all seven content areas, and keep your certificate.",
-            "Agree supervision with someone who meets IBAO's supervisor requirements, including how hours will be recorded.",
-            "Log 300 hours of supervised practice and complete the supervision-related tasks and activities.",
-            "Register with IBAO (US$120, exam included) and pass its online exam.",
-            "Find out IBAO's renewal rules, so you know what keeping the credential involves.",
+            "Log 300 hours of supervised practice and 10 of supervision, and pass two Candidate Skills Tests.",
+            "Complete 4 hours of continuing education.",
+            "Pass IBAO's online exam, then keep up your monthly supervision and continuing education.",
           ],
         },
         {
@@ -195,7 +198,7 @@ export const guide: Guide = {
   faqs: [
     {
       q: "How many hours do you need for the IBT?",
-      a: "340 hours in all: 40 hours of training plus 300 hours of supervised practice (40 + 300 = 340). The supervision-related tasks and activities IBAO lists, and the exam, come on top.",
+      a: "340 hours in all: 40 hours of training plus 300 hours of supervised practice (40 + 300 = 340). The 4 hours of continuing education, two skills tests and the exam come on top.",
     },
     {
       q: "How much is the IBT exam fee?",
@@ -211,16 +214,17 @@ export const guide: Guide = {
     },
     {
       q: "Do I need to renew the IBT?",
-      a: "IBAO sets the renewal rules, and the IBAO pages we checked in November 2026 don't spell them out. Ask IBAO what renewal involves when you register, so it doesn't catch you out later.",
+      a: "Yes. IBAO's handbook asks for 8 hours of continuing education, at 4 a year, and at least 1 hour of supervision a month. An account with no supervision for two calendar months goes dormant, and a dormant IBT can't renew or practise.",
     },
     {
       q: "Have IBAO's IBT requirements changed recently?",
-      a: "The requirements document we checked is IBAO's 2021 version (v100), read alongside its IBT page in November 2026. IBAO does revise its rules: it changed the IBA requirements for candidates registering from 1 October 2025. Re-check IBAO's own pages before you register.",
+      a: "Some details have. The current IBT Handbook (version 5) limits group supervision to five people and asks for at least an hour of supervision a month once you're certified, where the 2021 document asked for an hour in every 40. Re-check IBAO's own pages before you register.",
     },
   ],
-  sources: ["ibaoIbt", "ibaoIbtRequirements", "ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaQba", "bacbInternational"],
+  sources: ["ibaoIbt", "ibaoIbtHandbook", "ibaoIbtRequirements", "ibaoIba", "ibaoIbaRequirements", "ibaoOct2025", "qabaQba", "bacbInternational"],
+  checked: "December 2026",
   relatedCourses: ["ibt-training"],
-  relatedGuides: ["how-to-become-an-ibt-in-the-uae", "what-is-ibt", "iba-requirements", "ibt-vs-abat-vs-rbt"],
+  relatedGuides: ["ibt-supervised-practice-hours", "ibt-exam", "how-to-become-an-ibt-in-the-uae", "ibt-training-syllabus"],
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-21",
 };

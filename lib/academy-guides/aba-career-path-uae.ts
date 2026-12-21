@@ -197,7 +197,7 @@ export const guide: Guide = {
     },
     {
       q: "Do I need a degree to work in ABA in the UAE?",
-      a: "Not at every level. QABA's ABAT asks that you're 18 or older, with a high school diploma or national equivalent, and IBAO sets its own eligibility for the IBT. The analyst level needs more: a bachelor's or the regional equivalent of two years of post-secondary study for the IBA's Experience route, and a master's for the QBA. Employers may ask for more again.",
+      a: "Not at every level. QABA's ABAT asks that you're 18 or older, with a high school diploma or national equivalent, and IBAO asks for a high school diploma or regional equivalent for the IBT. The analyst level needs more: a bachelor's or the regional equivalent of two years of post-secondary study for the IBA's Experience route, and a master's for the QBA. Employers may ask for more again.",
     },
     {
       q: "How long does it take to become a behaviour analyst?",
@@ -226,8 +226,9 @@ export const guide: Guide = {
     "qabaQba",
     "bacbInternational",
   ],
+  checked: "December 2026",
   relatedCourses: ["lsa-course", "ibt-training", "abat-training", "iba-training"],
-  relatedGuides: ["ibt-vs-abat-vs-rbt", "iba-vs-bcba-vs-qba", "shadow-teacher-training-uae", "how-to-become-an-ibt-in-the-uae"],
+  relatedGuides: ["aba-therapist-licence-uae", "aba-therapist-interview-questions", "what-is-qasp-s", "ibt-vs-abat-vs-rbt"],
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-21",
 };

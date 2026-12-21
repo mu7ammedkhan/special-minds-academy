@@ -11,7 +11,7 @@ import { LEGAL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About the Academy",
   description:
-    "Special Minds Academy is the training arm of Special Minds, which places LSAs, shadow teachers and therapists in UAE schools and homes under clinical supervision.",
+    "Special Minds Academy is the training arm of Special Minds, which places LSAs, shadow teachers and therapists in UAE schools and homes under professional supervision.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About | Special Minds Academy" },
 };

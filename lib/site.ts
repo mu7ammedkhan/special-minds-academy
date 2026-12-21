@@ -19,7 +19,7 @@ export const SITE = {
   // mid-sentence. Geography is carried by the page title ("…in Dubai"), which
   // leaves this line free to make the argument instead of listing the trade.
   description:
-    "One clinically supervised network for families, schools and specialists — real follow-through, never a vague promise.",
+    "One professionally supervised network for families, schools and specialists — real follow-through, never a vague promise.",
   contact: {
     phone: "+971 56 914 2165",
     phoneHref: "tel:+971569142165",

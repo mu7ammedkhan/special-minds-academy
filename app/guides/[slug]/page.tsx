@@ -190,7 +190,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </p>
           <h1 className="mt-4 max-w-4xl text-[2.2rem] leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem]">{g.title}</h1>
           <p className="mt-6 text-sm text-white/65">
-            Updated <time dateTime={g.updated}>{longDate(g.updated)}</time> · Facts checked against IBAO, QABA and BACB sources
+            Updated <time dateTime={g.updated}>{longDate(g.updated)}</time> · Checked against the sources listed below
           </p>
         </div>
       </DarkBand>
@@ -235,8 +235,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <section id="sources" aria-labelledby="sources-h" className="mt-16 scroll-mt-28 rounded-2xl border border-hairline bg-surface p-6 md:p-8">
             <h2 id="sources-h" className="text-xl text-ink">Sources</h2>
             <p className="mt-2 text-sm leading-relaxed text-soft">
-              Every requirement and fee here comes from the issuing board&apos;s own pages, checked in {FACTS_CHECKED_LABEL}. Boards
-              change their rules, so check the current version before you register.
+              Every requirement, fee and definition here comes from the sources below, checked in {g.checked ?? FACTS_CHECKED_LABEL}.
+              Boards and regulators change their rules, so check the current version before you act on one.
             </p>
             <ul className="mt-4 space-y-2 text-sm">
               {g.sources.map((k) => (
@@ -248,7 +248,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               ))}
             </ul>
             <p className="mt-5 text-xs leading-relaxed text-soft">
-              IBT and IBA are credentials of IBAO, ABAT and QBA of QABA, and RBT, BCaBA and BCBA of the BACB. Special Minds Academy
+              IBT and IBA are credentials of IBAO, ABAT, QASP-S and QBA of QABA, and RBT, BCaBA and BCBA of the BACB. Special Minds Academy
               provides training; the boards issue credentials.
             </p>
           </section>
