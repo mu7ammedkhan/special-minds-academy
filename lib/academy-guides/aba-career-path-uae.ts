@@ -228,7 +228,7 @@ export const guide: Guide = {
   ],
   checked: "December 2026",
   relatedCourses: ["lsa-course", "ibt-training", "abat-training", "iba-training"],
-  relatedGuides: ["aba-therapist-licence-uae", "aba-therapist-interview-questions", "what-is-qasp-s", "ibt-vs-abat-vs-rbt"],
+  relatedGuides: ["aba-therapist-licence-uae", "aba-work-settings", "aba-therapist-and-lsa-cv", "aba-job-offer-uae-checklist"],
   published: "2026-11-12",
   updated: "2026-12-21",
 };

@@ -194,6 +194,58 @@ export const SOURCES = {
     label: "Buckley and Bird (1998): Including children with Down syndrome, part 2, Down Syndrome News and Update",
     url: "https://www.down-syndrome.org/en-us/library/news-update/01/2/including-down-syndrome-part-from-community-individual",
   },
+  qabaAbatTopics: {
+    label: "QABA: ABAT Competency Standards (January 2023)",
+    url: "https://qababoard.com/wp-content/uploads/ABAT-Competency-Standards-Jan-2023.pdf",
+  },
+  uaeJobOffers: {
+    label: "UAE Government portal: Job offers and the employment process",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/Job-offers-and-the-employment-process",
+  },
+  uaeContracts: {
+    label: "UAE Government portal: Employment contracts and probation",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector",
+  },
+  uaePermits: {
+    label: "UAE Government portal: Work permits",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/work-permits",
+  },
+  uaeHours: {
+    label: "UAE Government portal: Working hours and overtime",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/working-hours",
+  },
+  uaeWages: {
+    label: "UAE Government portal: Payment of salaries",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages",
+  },
+  uaeLeave: {
+    label: "UAE Government portal: Types of leave",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/Types-of-leaves",
+  },
+  uaePreparing: {
+    label: "UAE Government portal: Preparing to work",
+    url: "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/preparing-to-work",
+  },
+  uaeFraud: {
+    label: "UAE Government portal: Tips to stay safe from labour and visa fraud",
+    url: "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud",
+  },
+  mofaAttestation: {
+    label: "UAE Ministry of Foreign Affairs: Documents attestation",
+    url: "https://www.mofa.gov.ae/en/Services/Attestation",
+  },
+  slowiak: {
+    label: "Slowiak and DeLongchamp (2021): Self-care strategies and job-crafting practices among behavior analysts, Behavior Analysis in Practice",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9120306/",
+  },
+  dounavi: {
+    label: "Dounavi, Fennell and Early (2019): Supervision for certification in applied behaviour analysis, International Journal of Environmental Research and Public Health",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6616911/",
+  },
+  novack: {
+    label: "Novack and Dixon (2019): Predictors of burnout, job satisfaction and turnover in behavior technicians, Review Journal of Autism and Developmental Disorders",
+    url: "https://link.springer.com/article/10.1007/s40489-019-00171-0",
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;

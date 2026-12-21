@@ -64,6 +64,21 @@ import { guide as meltdownsAtSchool } from "./meltdowns-at-school";
 import { guide as positiveHandlingInSchools } from "./positive-handling-in-schools";
 import { guide as childProtectionForLsasUae } from "./child-protection-for-lsas-uae";
 import { guide as toiletingAndPersonalCare } from "./toileting-and-personal-care";
+import { guide as abatExam } from "./abat-exam";
+import { guide as qbaRequirements } from "./qba-requirements";
+import { guide as keepIbtOrAbatActive } from "./keep-ibt-or-abat-active";
+import { guide as movingToTheUaeWithAnRbtOrBcba } from "./moving-to-the-uae-with-an-rbt-or-bcba";
+import { guide as gettingTheMostFromAbaSupervision } from "./getting-the-most-from-aba-supervision";
+import { guide as abaTherapistAndLsaCv } from "./aba-therapist-and-lsa-cv";
+import { guide as abaJobOfferUaeChecklist } from "./aba-job-offer-uae-checklist";
+import { guide as freelanceAbaTherapistUae } from "./freelance-aba-therapist-uae";
+import { guide as documentsToWorkWithChildrenUae } from "./documents-to-work-with-children-uae";
+import { guide as abaTherapistVsSpeechTherapistVsOt } from "./aba-therapist-vs-speech-therapist-vs-ot";
+import { guide as specialEducationTeacherAbuDhabi } from "./special-education-teacher-abu-dhabi";
+import { guide as fromTeachingToAba } from "./from-teaching-to-aba";
+import { guide as psychologyDegreeJobsInAba } from "./psychology-degree-jobs-in-aba";
+import { guide as abaWorkSettings } from "./aba-work-settings";
+import { guide as abaTherapistBurnout } from "./aba-therapist-burnout";
 
 export { GUIDE_CATEGORIES };
 export type { Guide, GuideCategory };
@@ -79,8 +94,10 @@ export const GUIDES: Guide[] = [
   ibtVsAbatVsRbt,
   whatIsAbat,
   abatRequirements,
+  abatExam,
   ibaRequirements,
   ibaVsBcbaVsQba,
+  qbaRequirements,
   whatIsQaspS,
   canIBecomeAnRbtOrBcbaInTheUae,
   abaCareerPathUae,
@@ -90,6 +107,19 @@ export const GUIDES: Guide[] = [
   shadowTeacherLsaInclusionAssistantDifference,
   abaTherapistLicenceUae,
   abaTherapistInterviewQuestions,
+  abaTherapistAndLsaCv,
+  documentsToWorkWithChildrenUae,
+  abaJobOfferUaeChecklist,
+  freelanceAbaTherapistUae,
+  abaWorkSettings,
+  abaTherapistVsSpeechTherapistVsOt,
+  specialEducationTeacherAbuDhabi,
+  fromTeachingToAba,
+  psychologyDegreeJobsInAba,
+  movingToTheUaeWithAnRbtOrBcba,
+  gettingTheMostFromAbaSupervision,
+  keepIbtOrAbatActive,
+  abaTherapistBurnout,
   lsaDailyRoutine,
   firstWeekAsAnLsa,
   workingWithTheClassTeacher,
