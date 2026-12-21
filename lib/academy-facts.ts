@@ -122,6 +122,78 @@ export const SOURCES = {
     label: "Fiske and Delmolino (2012): Use of discontinuous methods of data collection in behavioral intervention, Behavior Analysis in Practice",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592492/",
   },
+  adekInclusion: {
+    label: "ADEK: School Inclusion Policy (version 1.3, December 2025)",
+    url: "https://www.adek.gov.ae/-/media/Project/TAMM/ADEK/Policies/School-Policies/Teaching-and-Learning/ADEK_S_Inclusion_Policy_EN_1_3.pdf",
+  },
+  adekProtection: {
+    label: "ADEK: School Student Protection Policy (version 1.1, September 2024)",
+    url: "https://www.adek.gov.ae/-/media/Project/TAMM/ADEK/Policies/School-Policies/Health-safety-and-wellbeing/ADEK_S_Student-Protection-Policy_EN.pdf",
+  },
+  adekBehaviour: {
+    label: "ADEK: School Student Behavior Policy (version 1.3, November 2025)",
+    url: "https://www.adek.gov.ae/-/media/Project/TAMM/ADEK/Policies/School-Policies/Health-safety-and-wellbeing/ADEK_S_Student-Behavior-Policy_EN_13.pdf",
+  },
+  adekDigital: {
+    label: "ADEK: School Digital Policy (version 1.1, September 2024)",
+    url: "https://www.adek.gov.ae/-/media/Project/TAMM/ADEK/Policies/School-Policies/Health-safety-and-wellbeing/ADEK_S_Digital-Policy_EN.pdf",
+  },
+  uaeChildSafety: {
+    label: "UAE Government portal: Children's safety",
+    url: "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/children-safety",
+  },
+  khdaRelease: {
+    label: "KHDA press release: guide for inclusive education in schools (January 2019), via Zawya",
+    url: "https://www.zawya.com/en/press-release/dubai-schools-to-be-fully-inclusive-by-2020-khda-announces-guide-for-inclusive-education-in-schools-687576",
+  },
+  eefTa: {
+    label: "Education Endowment Foundation: Deployment of Teaching Assistants (third edition, March 2025)",
+    url: "https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/teaching-assistants",
+  },
+  eefScaffolding: {
+    label: "Education Endowment Foundation: Promoting pupil independence through scaffolding (April 2025)",
+    url: "https://educationendowmentfoundation.org.uk/news/what-goes-up-must-come-down-promoting-pupil-independence-through-scaffolding",
+  },
+  eefFramework: {
+    label: "Education Endowment Foundation: Scaffolding framework for teaching assistant-pupil interactions",
+    url: "https://www.argyll-bute.gov.uk/sites/default/files/migrated_files/Unknown/eef_-_ta_supplementary_scaffolding_framework.pdf",
+  },
+  eefFiveADay: {
+    label: "Education Endowment Foundation: Five-a-day for pupils with SEND (June 2024)",
+    url: "https://educationendowmentfoundation.org.uk/news/eef-blog-five-a-day-for-pupils-with-send-a-cluster-of-adaptive-approaches",
+  },
+  cdcAdhd: {
+    label: "US Centers for Disease Control and Prevention: ADHD in the Classroom",
+    url: "https://www.cdc.gov/adhd/treatment/classroom.html",
+  },
+  cdcAutism: {
+    label: "US Centers for Disease Control and Prevention: Signs and Symptoms of Autism Spectrum Disorder",
+    url: "https://www.cdc.gov/autism/signs-symptoms/index.html",
+  },
+  nasMeltdowns: {
+    label: "National Autistic Society: Meltdowns, a guide for all audiences",
+    url: "https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences",
+  },
+  nidcdDld: {
+    label: "US National Institute on Deafness and Other Communication Disorders: Developmental Language Disorder",
+    url: "https://www.nidcd.nih.gov/health/developmental-language-disorder",
+  },
+  nhsDyslexia: {
+    label: "NHS: Dyslexia in children",
+    url: "https://www.nhs.uk/conditions/dyslexia-in-children/",
+  },
+  nhsSelectiveMutism: {
+    label: "NHS: Selective mutism",
+    url: "https://www.nhs.uk/mental-health/conditions/selective-mutism/",
+  },
+  ashaAac: {
+    label: "American Speech-Language-Hearing Association: Augmentative and Alternative Communication in Early Intervention",
+    url: "https://www.asha.org/practice/early-intervention-provider-support/augmentative-and-alternative-communication-in-early-intervention",
+  },
+  dseInclusion: {
+    label: "Buckley and Bird (1998): Including children with Down syndrome, part 2, Down Syndrome News and Update",
+    url: "https://www.down-syndrome.org/en-us/library/news-update/01/2/including-down-syndrome-part-from-community-individual",
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;

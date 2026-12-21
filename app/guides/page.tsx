@@ -9,7 +9,7 @@ import { GUIDE_CATEGORIES, GUIDES, guidesIn, readingMinutes } from "@/lib/academ
 export const metadata: Metadata = {
   title: "ABA Guides: IBT, ABAT, IBA, Careers and Skills in the UAE",
   description:
-    "Plain-English guides for ABA careers in the UAE: IBT, ABAT, IBA and QBA requirements, exams, licensing, LSA qualifications and core ABA skills.",
+    "Plain-English guides for ABA careers in the UAE: IBT, ABAT, IBA and QBA requirements, exams, licensing, LSA work and core ABA skills.",
   keywords: ["IBT guide", "ABAT guide", "IBA requirements", "ABA certification UAE", "behaviour therapist credentials Dubai"],
   alternates: { canonical: "/guides" },
   openGraph: { url: "/guides", title: `Guides | ${ACADEMY.name}` },
@@ -20,6 +20,7 @@ const INTRO: Record<(typeof GUIDE_CATEGORIES)[number], string> = {
   ABAT: "QABA's Applied Behavior Analysis Technician, requirement by requirement.",
   "Analyst level": "QASP-S, IBA, QBA and BCBA: the credentials for people who supervise and design programmes.",
   "Careers and training": "Working in ABA and inclusion in the UAE: qualifications, licensing, interviews and choosing training.",
+  "Supporting children in class": "The daily work of an LSA or shadow teacher: lessons, playtime, plans, parents and keeping children safe.",
   "Teaching skills": "How to teach a new skill in ABA, one technique at a time, for people learning the work.",
   "Behaviour, data and practice": "Understanding behaviour, following a plan, recording it well and working ethically.",
 };
