@@ -201,7 +201,7 @@ export const guide: Guide = {
   sources: ["ibaoIbt", "ibaoIbtHandbook", "adekStaff", "ibaoIbtRequirements", "ibaoIbaRequirements"],
   checked: "December 2026",
   relatedCourses: ["lsa-course", "ibt-training"],
-  relatedGuides: ["shadow-teacher-qualifications-uae", "aba-therapist-interview-questions", "prompting-and-prompt-fading", "functions-of-behaviour"],
+  relatedGuides: ["shadow-teacher-qualifications-uae", "lsa-daily-routine", "shadow-teacher-lsa-inclusion-assistant-difference", "aba-therapist-interview-questions"],
   published: "2026-11-12",
   updated: "2026-12-21",
 };

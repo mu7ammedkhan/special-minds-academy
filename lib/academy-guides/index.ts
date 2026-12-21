@@ -44,6 +44,26 @@ import { guide as vbMappAbllsAfls } from "./vb-mapp-ablls-afls";
 import { guide as abaGraphs } from "./aba-graphs";
 import { guide as abaSessionNotes } from "./aba-session-notes";
 import { guide as abaEthicsForTherapists } from "./aba-ethics-for-therapists";
+import { guide as shadowTeacherLsaInclusionAssistantDifference } from "./shadow-teacher-lsa-inclusion-assistant-difference";
+import { guide as lsaDailyRoutine } from "./lsa-daily-routine";
+import { guide as firstWeekAsAnLsa } from "./first-week-as-an-lsa";
+import { guide as workingWithTheClassTeacher } from "./working-with-the-class-teacher";
+import { guide as oneToOneSupportAndIndependence } from "./one-to-one-support-and-independence";
+import { guide as howToReadAnIep } from "./how-to-read-an-iep";
+import { guide as adaptingClasswork } from "./adapting-classwork";
+import { guide as talkingToParentsAsAnLsa } from "./talking-to-parents-as-an-lsa";
+import { guide as supportingAnAutisticChildInClass } from "./supporting-an-autistic-child-in-class";
+import { guide as supportingAChildWithAdhdInClass } from "./supporting-a-child-with-adhd-in-class";
+import { guide as supportingAChildWithDyslexia } from "./supporting-a-child-with-dyslexia";
+import { guide as developmentalLanguageDisorderInClass } from "./developmental-language-disorder-in-class";
+import { guide as supportingAChildWithDownSyndrome } from "./supporting-a-child-with-down-syndrome";
+import { guide as selectiveMutismAtSchool } from "./selective-mutism-at-school";
+import { guide as supportingAChildWhoUsesAac } from "./supporting-a-child-who-uses-aac";
+import { guide as helpingAChildAtPlaytime } from "./helping-a-child-at-playtime";
+import { guide as meltdownsAtSchool } from "./meltdowns-at-school";
+import { guide as positiveHandlingInSchools } from "./positive-handling-in-schools";
+import { guide as childProtectionForLsasUae } from "./child-protection-for-lsas-uae";
+import { guide as toiletingAndPersonalCare } from "./toileting-and-personal-care";
 
 export { GUIDE_CATEGORIES };
 export type { Guide, GuideCategory };
@@ -67,8 +87,28 @@ export const GUIDES: Guide[] = [
   abaTrainingInDubai,
   shadowTeacherTrainingUae,
   shadowTeacherQualificationsUae,
+  shadowTeacherLsaInclusionAssistantDifference,
   abaTherapistLicenceUae,
   abaTherapistInterviewQuestions,
+  lsaDailyRoutine,
+  firstWeekAsAnLsa,
+  workingWithTheClassTeacher,
+  oneToOneSupportAndIndependence,
+  howToReadAnIep,
+  adaptingClasswork,
+  talkingToParentsAsAnLsa,
+  supportingAnAutisticChildInClass,
+  supportingAChildWithAdhdInClass,
+  supportingAChildWithDyslexia,
+  developmentalLanguageDisorderInClass,
+  supportingAChildWithDownSyndrome,
+  selectiveMutismAtSchool,
+  supportingAChildWhoUsesAac,
+  helpingAChildAtPlaytime,
+  meltdownsAtSchool,
+  positiveHandlingInSchools,
+  childProtectionForLsasUae,
+  toiletingAndPersonalCare,
   functionsOfBehaviour,
   reinforcementInAba,
   promptingAndPromptFading,
