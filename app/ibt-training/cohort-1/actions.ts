@@ -15,6 +15,9 @@ export async function registerForCohort1(_prev: RegisterState, formData: FormDat
   if (isBot(formData)) return { error: "Something went wrong — please WhatsApp us instead." };
   const read = readContact(formData);
   if ("error" in read) return { error: read.error };
+  // The other forms accept a phone number alone. Here the email is what a
+  // payment unlocks the course by, so without one they'd pay and stay locked out.
+  if (!read.contact.email) return { error: "Please add your email address. Your course opens with it." };
   // Each attempt writes a row and opens a payment session, so cap it.
   if (await overLimit("ibt-checkout", 5, 10 * 60_000)) return { error: TOO_MANY };
   const registration = {

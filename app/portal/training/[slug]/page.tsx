@@ -10,21 +10,18 @@ import {
   resolveCaptionsUrl,
   resolveVideoUrl,
 } from "@/lib/ibt-portal.server";
+import { AskQuestionForm } from "@/components/portal/AskQuestionForm";
 import { LessonPlayer } from "@/components/portal/LessonPlayer";
 import { COMPLETION_PERCENT, formatDuration } from "@/lib/ibt-portal";
-import { askQuestion } from "../actions";
 
 export const metadata = { title: "Lesson", robots: { index: false } };
 
 export default async function LessonPage({
   params: paramsP,
-  searchParams: searchParamsP,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ asked?: string }>;
 }) {
   const params = await paramsP;
-  const searchParams = await searchParamsP;
   const appUser = await getCurrentAppUser();
   if (!appUser) redirect("/login");
 
@@ -243,30 +240,7 @@ export default async function LessonPage({
               Stuck on something? Your question goes to the behaviour analyst who teaches this material.
             </p>
 
-            {searchParams?.asked === "1" && (
-              <p className="mt-3 rounded-xl2 border border-hairline bg-paper p-3 text-sm text-bronze">
-                Question sent — we&apos;ll reply here.
-              </p>
-            )}
-            {searchParams?.asked === "failed" && (
-              <p className="mt-3 rounded-xl2 border border-hairline bg-paper p-3 text-sm text-danger">
-                That didn&apos;t send. Please try again.
-              </p>
-            )}
-
-            <form action={askQuestion} className="mt-3 grid gap-2">
-              <input type="hidden" name="enrolment_id" value={enrolment.id} />
-              <input type="hidden" name="lesson_id" value={lesson.id} />
-              <input type="hidden" name="slug" value={lesson.slug} />
-              <textarea
-                name="body"
-                required
-                rows={3}
-                placeholder="What would you like to ask?"
-                className="rounded-md border border-hairline px-3 py-2 text-sm"
-              />
-              <button type="submit" className="btn btn-ghost w-fit text-ink">Send question</button>
-            </form>
+            <AskQuestionForm enrolmentId={enrolment.id} lessonId={lesson.id} slug={lesson.slug} />
 
             {!!queries.length && (
               <ul className="mt-5 grid gap-4 border-t border-hairline pt-4">
