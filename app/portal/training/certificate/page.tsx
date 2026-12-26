@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getCurrentAppUser } from "@/lib/auth";
 import { PrintButton } from "@/components/portal/PrintButton";
+import { ACADEMY } from "@/lib/academy";
 import { SITE } from "@/lib/site";
 import { getCohortConfig, getEnrolment, ibtDb } from "@/lib/ibt-portal.server";
 import { IBAO_TOPIC_AREAS, VIDEO_BUCKET } from "@/lib/ibt-portal";
@@ -121,7 +122,7 @@ export default async function CertificatePage() {
               </div>
               <div className="mt-1 border-t border-ink pt-2">
                 <p className="text-sm font-semibold">{config?.director_name ?? SITE.name}</p>
-                <p className="text-xs text-soft">Programme Director</p>
+                <p className="text-xs text-soft">Program &amp; Education Director</p>
               </div>
             </div>
           </div>
@@ -134,10 +135,11 @@ export default async function CertificatePage() {
               Issued{" "}
               {issued.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
             </span>
-            {/* Derived from SITE.url rather than hardcoded — this prints onto a
-                certificate someone keeps for years, so it must not be able to
-                drift to a domain we no longer serve. */}
-            <span>Verify at {SITE.url.replace(/^https?:\/\//, "")}/verify</span>
+            {/* The academy's own address, not SITE.url (specialminds.ae): serials
+                are stored in the academy's database, so only its /verify page
+                can find them. Derived rather than hardcoded, because this prints
+                onto a certificate someone keeps for years. */}
+            <span>Verify at {ACADEMY.url.replace(/^https?:\/\//, "")}/verify</span>
           </div>
         </div>
 
