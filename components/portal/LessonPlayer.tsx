@@ -45,8 +45,8 @@ type Props = {
 export function LessonPlayer({
   lessonId,
   title,
-  src,
-  captionsSrc,
+  src: latestSrc,
+  captionsSrc: latestCaptionsSrc,
   isHls,
   durationSeconds,
   resumeAt,
@@ -61,6 +61,14 @@ export function LessonPlayer({
   const position = useRef(resumeAt);
   const inFlight = useRef(false);
   const resumed = useRef(false);
+
+  // The server signs a new URL on every render, and router.refresh() below
+  // re-renders the page the moment a lesson reaches 90%. Following the new URL
+  // would reload the video: back to 0:00 and paused, with the last tenth
+  // unwatched. So the URL this lesson opened with is kept for as long as it's
+  // open; the page keys the player by lesson, so the next lesson gets its own.
+  const [src] = useState(latestSrc);
+  const [captionsSrc] = useState(latestCaptionsSrc);
 
   const [percent, setPercent] = useState(initialPercent);
   const [completed, setCompleted] = useState(initialCompleted);

@@ -162,6 +162,7 @@ export default async function LessonPage({
             </div>
           ) : (
             <LessonPlayer
+              key={lesson.id}
               lessonId={lesson.id}
               title={lesson.title}
               src={videoUrl}
