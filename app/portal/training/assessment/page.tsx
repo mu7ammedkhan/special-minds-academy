@@ -45,6 +45,8 @@ export default async function AssessmentPage({ searchParams: searchParamsP }: { 
 
   const enrolment = await getEnrolment(appUser.id);
   if (!enrolment) redirect("/portal/training");
+  // Paused access: the course page explains it. The lessons do the same.
+  if (enrolment.status === "Suspended" || enrolment.status === "Revoked") redirect("/portal/training");
 
   const [course, config, attempts] = await Promise.all([
     loadCourseState(enrolment.id, enrolment.cohort),

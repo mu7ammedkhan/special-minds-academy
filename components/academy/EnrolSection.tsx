@@ -39,7 +39,7 @@ function Fields() {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid min-w-0 gap-1.5 text-sm font-medium text-ink">
           Email
-          <input name="email" type="email" maxLength={160} autoComplete="email" className={field} />
+          <input name="email" type="email" required maxLength={160} autoComplete="email" className={field} />
         </label>
         <label className="grid min-w-0 gap-1.5 text-sm font-medium text-ink">
           Phone / WhatsApp

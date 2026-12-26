@@ -65,20 +65,23 @@ export async function recordProgress(
  * even a forged payload can only ever create an unanswered question on the
  * caller's own enrolment.
  */
-export async function askQuestion(formData: FormData): Promise<void> {
+export type AskQuestionState = { ok?: boolean; error?: string; body?: string };
+
+export async function askQuestion(_prev: AskQuestionState, formData: FormData): Promise<AskQuestionState> {
   const enrolmentId = String(formData.get("enrolment_id") || "");
   const lessonId = String(formData.get("lesson_id") || "");
   const slug = String(formData.get("slug") || "");
   const body = String(formData.get("body") || "").trim();
 
-  if (!enrolmentId || !body) redirect(slug ? `/portal/training/${slug}?asked=empty` : "/portal/training");
+  if (!enrolmentId || !body) return { error: "Type your question first." };
 
   const { error } = await (await ibtDb())
     .from("ibt_lesson_queries")
     .insert({ enrolment_id: enrolmentId, lesson_id: lessonId || null, body });
+  if (error) return { error: "That didn't send. Please try again.", body };
 
   revalidatePath(`/portal/training/${slug}`);
-  redirect(`/portal/training/${slug}?asked=${error ? "failed" : "1"}`);
+  return { ok: true };
 }
 
 /**

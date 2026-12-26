@@ -129,11 +129,11 @@ export default async function TrainingHomePage() {
         <h1 className="mt-2 text-3xl">You&apos;re not enrolled yet</h1>
         <p className="prose-measure mt-4 text-soft">
           If you&apos;ve already paid for the course, your access is linked by email — make sure you registered here with
-          the same address you paid with, and we&apos;ll connect it. If you paid a deposit, your access opens once the
-          balance is settled.
+          the same address you paid with, and we&apos;ll connect it. If you used a different
+          email, message us and we&apos;ll open your course.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/ibt-training/pathway" className="btn btn-primary">See the course</Link>
+          <Link href="/courses/ibt-training" className="btn btn-primary">See the course</Link>
           <a href={SITE.contact.whatsapp} className="btn btn-ghost text-ink" target="_blank" rel="noopener">
             Message us on WhatsApp
           </a>

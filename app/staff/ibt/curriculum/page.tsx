@@ -44,7 +44,7 @@ export default async function IbtCurriculumPage() {
 
   const [{ data: modules, error }, { data: lessons }] = await Promise.all([
     db.from("ibt_modules").select("*").eq("cohort", DEFAULT_COHORT).order("position", { ascending: true }),
-    db.from("ibt_lessons").select("*").order("position", { ascending: true }),
+    db.from("ibt_lessons").select("*").order("position", { ascending: true }).order("created_at", { ascending: true }),
   ]);
 
   const moduleRows = (modules as IbtModuleRow[] | null) ?? [];

@@ -59,7 +59,7 @@ export default async function IbtStudentPage({ params: paramsP }: { params: Prom
       db.from("app_users").select("full_name, role").eq("id", e.app_user_id).maybeSingle(),
       db.from("ibt_royalty_ledger").select("*").eq("enrolment_id", e.id).maybeSingle(),
       db.from("ibt_modules").select("*").eq("cohort", e.cohort).eq("is_published", true).order("position"),
-      db.from("ibt_lessons").select("*").eq("is_published", true).order("position"),
+      db.from("ibt_lessons").select("*").eq("is_published", true).order("position").order("created_at"),
       db.from("ibt_lesson_progress").select("*").eq("enrolment_id", e.id),
       // The audit trail the partner is entitled to inspect under Clause 7. Last
       // 40 events is enough to see the shape of a session; the full history

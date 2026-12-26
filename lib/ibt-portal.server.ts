@@ -77,7 +77,11 @@ export async function loadCourseState(enrolmentId: string, cohort = DEFAULT_COHO
     .select("*")
     .eq("cohort", cohort)
     .eq("is_published", true)
-    .order("position", { ascending: true });
+    .order("position", { ascending: true })
+    // Two rows can share a position. ibt_lesson_unlocked() breaks the tie by
+    // created_at, so this has to as well: showing them the other way round would
+    // open a lesson whose progress the database then refuses.
+    .order("created_at", { ascending: true });
 
   const moduleRows = (modules as IbtModuleRow[] | null) ?? [];
   if (!moduleRows.length) return buildCourseState([], [], []);
@@ -88,7 +92,8 @@ export async function loadCourseState(enrolmentId: string, cohort = DEFAULT_COHO
       .select("*")
       .in("module_id", moduleRows.map((m) => m.id))
       .eq("is_published", true)
-      .order("position", { ascending: true }),
+      .order("position", { ascending: true })
+      .order("created_at", { ascending: true }),
     db.from("ibt_lesson_progress").select("*").eq("enrolment_id", enrolmentId),
     // Which modules have an assessment, and which this enrolment has passed
     // (students can't read ibt_questions, which holds the answers).
