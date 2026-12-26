@@ -2,13 +2,19 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UploadCloud, Check, AlertCircle } from "lucide-react";
-import { attachUploadedFile, createVideoUploadTicket } from "@/app/staff/ibt/actions";
+import {
+  attachSignature,
+  attachUploadedFile,
+  createSignatureUploadTicket,
+  createVideoUploadTicket,
+  type SignatureSlot,
+} from "@/app/staff/ibt/actions";
 
 type Phase = "idle" | "preparing" | "uploading" | "attaching" | "done" | "error";
 
 /**
  * Uploads a file straight from the browser into the private storage bucket,
- * then points the lesson at it.
+ * then points the lesson (or, for a signature, the certificate) at it.
  *
  * Three steps, deliberately visible in the UI because a 45-minute video is a
  * multi-minute operation and a silent spinner is indistinguishable from a hang:
@@ -22,16 +28,15 @@ type Phase = "idle" | "preparing" | "uploading" | "attaching" | "done" | "error"
  * and for a file this size a progress bar isn't a nicety.
  */
 export function DirectUpload({
-  lessonId,
-  kind,
   accept,
   label,
+  hint = "Goes straight to storage, so file size isn't limited by the app server. Leave the tab open until it finishes.",
+  ...target
 }: {
-  lessonId: string;
-  kind: "video" | "captions";
   accept: string;
   label: string;
-}) {
+  hint?: string;
+} & ({ kind: "video" | "captions"; lessonId: string } | { kind: "signature"; which: SignatureSlot })) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -50,7 +55,10 @@ export function DirectUpload({
     setPercent(0);
     setMessage(null);
 
-    const ticket = await createVideoUploadTicket(lessonId, file.name, kind);
+    const ticket = 
+      target.kind === "signature"
+        ? await createSignatureUploadTicket(target.which, file.type, file.size)
+        : await createVideoUploadTicket(target.lessonId, file.name, target.kind);
     if (!ticket.ok || !ticket.token || !ticket.path) {
       setPhase("error");
       setMessage(ticket.error ?? "Couldn't start the upload.");
@@ -81,7 +89,10 @@ export function DirectUpload({
     }
 
     setPhase("attaching");
-    const attached = await attachUploadedFile(lessonId, ticket.path, kind);
+    const attached = 
+      target.kind === "signature"
+        ? await attachSignature(target.which, ticket.path)
+        : await attachUploadedFile(target.lessonId, ticket.path, target.kind);
     if (attached.error) {
       setPhase("error");
       setMessage(attached.error);
@@ -110,7 +121,9 @@ export function DirectUpload({
               ? `Uploading ${percent}%`
               : phase === "attaching"
                 ? "Finishing…"
-                : "Upload directly"}
+                : target.kind === "signature"
+                  ? "Upload signature"
+                  : "Upload directly"}
         </button>
 
         {phase === "done" && (
@@ -137,9 +150,7 @@ export function DirectUpload({
         </div>
       )}
 
-      <p className="text-xs text-soft">
-        Goes straight to storage, so file size isn&apos;t limited by the app server. Leave the tab open until it finishes.
-      </p>
+      <p className="text-xs text-soft">{hint}</p>
     </div>
   );
 }

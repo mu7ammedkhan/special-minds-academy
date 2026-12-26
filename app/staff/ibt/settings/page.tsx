@@ -3,15 +3,15 @@ import { ArrowLeft, Clapperboard, Info, ShieldCheck, Trash2 } from "lucide-react
 import { streamConfigStatus, streamSelfTest } from "@/lib/cloudflare-stream";
 import { getCurrentAppUser, isMasterAdmin } from "@/lib/auth";
 import { getCohortConfig, ibtDb } from "@/lib/ibt-portal.server";
-import { DEFAULT_COHORT, MIN_FINAL_QUESTIONS, ROYALTY_AED } from "@/lib/ibt-portal";
+import { DEFAULT_COHORT, MIN_FINAL_QUESTIONS, ROYALTY_AED, VIDEO_BUCKET } from "@/lib/ibt-portal";
 import { ActionForm } from "@/components/staff/ActionForm";
 import { DeleteButton } from "@/components/staff/DeleteButton";
+import { DirectUpload } from "@/components/staff/DirectUpload";
 import {
   grantPartnerAccess,
   purgeDemoContent,
   revokePartnerAccess,
   updateCohortConfig,
-  uploadSignature,
 } from "../actions";
 
 export const metadata = { title: "IBT Settings", robots: { index: false } };
@@ -35,6 +35,14 @@ export default async function IbtSettingsPage() {
     getCohortConfig(),
     (await ibtDb()).rpc("ibt_partner_list"),
   ]);
+
+  // Signed like the certificate page does, so staff can see what will print.
+  const signaturePaths = [config?.partner_signature_path, config?.director_signature_path].filter(
+    (p): p is string => !!p
+  );
+  const { data: signedSignatures } = signaturePaths.length
+    ? await (await ibtDb()).storage.from(VIDEO_BUCKET).createSignedUrls(signaturePaths, 60 * 30)
+    : { data: [] };
 
   const stream = streamConfigStatus();
 
@@ -161,22 +169,32 @@ export default async function IbtSettingsPage() {
       <div className="grid gap-6 sm:grid-cols-2">
         {(["partner", "director"] as const).map((which) => {
           const path = which === "partner" ? config?.partner_signature_path : config?.director_signature_path;
+          const preview = path ? signedSignatures?.find((s) => s.path === path)?.signedUrl : null;
+          const name = which === "partner" ? config?.partner_name : config?.director_name;
           return (
             <div key={which} className="card p-6">
-              <h2 className="text-lg capitalize">{which} signature</h2>
+              <h2 className="text-lg">{which === "partner" ? "Instructor signature" : "Director signature"}</h2>
+              {name && <p className="mt-1 text-sm">{name}</p>}
               <p className="mt-1 text-xs text-soft">
-                {path ? "On file — uploading replaces it." : "Not uploaded yet. Certificates show a placeholder until it is."}
+                {path ? "On file. Uploading replaces it." : "Not uploaded yet. Certificates show a placeholder until it is."}
               </p>
-              <ActionForm
-                action={uploadSignature}
-                submitLabel="Upload signature"
-                variant="ghost"
-                hidden={{ cohort: DEFAULT_COHORT, which }}
-                className="mt-3"
-              >
-                <input type="file" name="signature" accept="image/png,image/jpeg,image/webp" className="text-sm" />
-                <p className="mt-2 text-xs text-soft">PNG with a transparent background works best. Under 2 MB.</p>
-              </ActionForm>
+              {preview && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={preview}
+                  alt={`Current ${which === "partner" ? "instructor" : "director"} signature`}
+                  className="mt-3 h-14 max-w-full rounded-md border border-hairline bg-white object-contain p-1"
+                />
+              )}
+              <div className="mt-3">
+                <DirectUpload
+                  kind="signature"
+                  which={which}
+                  accept="image/png,image/jpeg,image/webp"
+                  label="Choose an image"
+                  hint="PNG with a transparent background works best. Under 2 MB."
+                />
+              </div>
             </div>
           );
         })}
