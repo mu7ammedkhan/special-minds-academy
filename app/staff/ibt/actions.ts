@@ -606,34 +606,58 @@ export async function updateCohortConfig(_prev: ActionState, formData: FormData)
   return error ? { error: error.message } : { ok: true, message: "Settings saved." };
 }
 
-/**
- * Uploads a specimen signature into the private bucket. Small PNG/JPG only, so
- * the server-action body limit isn't a concern the way it is for video.
- */
-export async function uploadSignature(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  if (!(await requireStaff())) return { error: "Not authorised." };
-  const cohort = String(formData.get("cohort") || DEFAULT_COHORT);
-  const which = String(formData.get("which") || "");
-  if (which !== "partner" && which !== "director") return { error: "Unknown signature slot." };
+const SIGNATURE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+const SIGNATURE_MAX_BYTES = 2 * 1024 * 1024;
 
-  const file = formData.get("signature") as File | null;
-  if (!file || file.size === 0) return { error: "Choose an image first." };
-  if (file.size > 2 * 1024 * 1024) return { error: "Keep the signature image under 2 MB." };
+export type SignatureSlot = "partner" | "director";
+const isSignatureSlot = (which: string): which is SignatureSlot => which === "partner" || which === "director";
+
+/**
+ * A one-shot upload URL for a specimen signature. Direct to storage, like the
+ * lesson files, because next.config.mjs caps server-action bodies at 64 KB to
+ * protect the public forms and a scanned signature is usually larger.
+ */
+export async function createSignatureUploadTicket(
+  which: string,
+  contentType: string,
+  size: number
+): Promise<{ ok: boolean; error?: string; path?: string; token?: string; bucket?: string }> {
+  if (!(await requireStaff())) return { ok: false, error: "Not authorised." };
+  if (!isSignatureSlot(which)) return { ok: false, error: "Unknown signature slot." };
+  const ext = SIGNATURE_TYPES[contentType];
+  if (!ext) return { ok: false, error: "Use a PNG, JPG or WebP image." };
+  if (!(size > 0 && size <= SIGNATURE_MAX_BYTES)) return { ok: false, error: "Keep the signature image under 2 MB." };
+
+  const path = `${DEFAULT_COHORT}/signatures/${which}-${Date.now()}.${ext}`;
+  const { data, error } = await (await ibtDb()).storage.from(VIDEO_BUCKET).createSignedUploadUrl(path);
+  if (error || !data) return { ok: false, error: error?.message ?? "Couldn't start the upload." };
+  return { ok: true, path: data.path, token: data.token, bucket: VIDEO_BUCKET };
+}
+
+/** Puts an uploaded signature on the certificate, once it's really in storage. */
+export async function attachSignature(which: string, path: string): Promise<ActionState> {
+  if (!(await requireStaff())) return { error: "Not authorised." };
+  const folder = `${DEFAULT_COHORT}/signatures`;
+  const name = path.split("/").pop() ?? "";
+  if (!isSignatureSlot(which) || path !== `${folder}/${name}` || !name.startsWith(`${which}-`)) {
+    return { error: "Unknown signature file." };
+  }
 
   const db = await ibtDb();
-  const ext = file.name.split(".").pop()?.toLowerCase() || "png";
-  const path = `${cohort}/signatures/${which}-${Date.now()}.${ext}`;
-
-  const { error: uploadError } = await db.storage.from(VIDEO_BUCKET).upload(path, file, {
-    contentType: file.type || "image/png",
-    upsert: false,
-  });
-  if (uploadError) return { error: uploadError.message };
+  const { data: listed } = await db.storage.from(VIDEO_BUCKET).list(folder, { search: name, limit: 1 });
+  const file = listed?.find((o) => o.name === name);
+  if (!file) return { error: "The upload didn't complete. Please try again." };
+  // The ticket was issued on the browser's word; this is what actually landed.
+  const size = Number(file.metadata?.size ?? 0);
+  if (size > SIGNATURE_MAX_BYTES || !SIGNATURE_TYPES[String(file.metadata?.mimetype ?? "")]) {
+    await db.storage.from(VIDEO_BUCKET).remove([path]);
+    return { error: "That file isn't an image under 2 MB." };
+  }
 
   const { error } = await db
     .from("ibt_cohort_config")
     .update(which === "partner" ? { partner_signature_path: path } : { director_signature_path: path })
-    .eq("cohort", cohort);
+    .eq("cohort", DEFAULT_COHORT);
 
   revalidatePath("/staff/ibt/settings");
   return error ? { error: error.message } : { ok: true, message: "Signature uploaded." };
