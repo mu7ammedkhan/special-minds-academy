@@ -1,3 +1,24 @@
+/*
+ * What the pages may load, and from where. Report-only: browsers list anything
+ * outside these rules in their console and block nothing. Once the list stays
+ * empty, the same rules can move into Content-Security-Policy. A new outside
+ * service (analytics, video, payments) needs its address added here.
+ */
+const SCRIPT_RULES = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.ae https://www.google.co.in https://*.clarity.ms https://c.bing.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.ae https://www.google.co.in https://*.clarity.ms https://c.bing.com https://*.supabase.co https://*.cloudflarestream.com https://*.videodelivery.net",
+  "font-src 'self' data:",
+  "media-src 'self' blob: https://*.supabase.co https://*.cloudflarestream.com https://*.videodelivery.net",
+  "connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.ae https://www.google.co.in https://*.clarity.ms https://c.bing.com https://*.supabase.co https://*.cloudflarestream.com https://*.videodelivery.net",
+  "frame-src 'self' https://*.cloudflarestream.com https://*.videodelivery.net https://www.googletagmanager.com https://td.doubleclick.net",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://checkout.stripe.com https://*.ziina.com",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 
 // Paths that belong to specialminds.ae: the clinical app and family intake.
@@ -83,6 +104,7 @@ const nextConfig = {
         value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://*.ziina.com https://checkout.stripe.com; upgrade-insecure-requests",
       },
       { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+      { key: "Content-Security-Policy-Report-Only", value: SCRIPT_RULES },
     ];
     const rules = [
       {
